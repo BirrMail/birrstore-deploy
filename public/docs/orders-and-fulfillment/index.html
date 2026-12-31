@@ -1,0 +1,520 @@
+<!DOCTYPE html><html lang="en" data-theme="light"> <!-- Bismillah (dev-styles defect fix, 2026-10-03): the js-enabled script MUST
+       live INSIDE <head>. A node between <html> and <head> makes the Astro
+       compiler emit maybeRenderHead() WITHOUT the in-tree $$renderHead() call
+       (containsHead is still propagated to every importer page), so the
+       collected global.css + component styles were NEVER injected — every
+       MarketingLayout page rendered unstyled in dev (prod unaffected: the
+       build pipeline emits extracted CSS <link> on a different path).
+       Probe: compile clean vs script-between-html-and-head (see worklog). --> <head><script>document.documentElement.classList.add('js-enabled');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="generator" content="Astro v5.18.2"><title>Orders and Fulfillment — Storelink Docs</title><meta name="description" content="Orders and Fulfillment"><meta name="theme-color" content="#05B34D"><!-- Bismillah (Round 32 PWA) — installable app layer --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Storelink"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><link rel="canonical" href="https://birrstore.hostless.app/docs/orders-and-fulfillment"><link rel="alternate" type="application/rss+xml" title="Store Journal RSS" href="https://birrstore.hostless.app/api/blog/platform-rss.xml"><link rel="sitemap" type="application/xml" href="https://birrstore.hostless.app/sitemap-index.xml"><meta property="og:title" content="Orders and Fulfillment — Storelink Docs"><meta property="og:description" content="Orders and Fulfillment"><meta property="og:type" content="website"><meta property="og:url" content="https://birrstore.hostless.app/docs/orders-and-fulfillment"><meta property="og:site_name" content="Storelink"><meta property="og:image" content="https://birrstore.hostless.app/brand/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Orders and Fulfillment — Storelink Docs"><meta name="twitter:description" content="Orders and Fulfillment"><meta name="twitter:image" content="https://birrstore.hostless.app/brand/og-default.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://birrstore.hostless.app/#organization","name":"Storelink by BirrCommerce","url":"https://birrstore.hostless.app/","logo":"https://birrstore.hostless.app/brand/og-default.png"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://birrstore.hostless.app/#website","name":"Storelink","url":"https://birrstore.hostless.app/","publisher":{"@id":"https://birrstore.hostless.app/#organization"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Storelink by BirrCommerce","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://birrstore.hostless.app/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free plan available"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://birrstore.hostless.app/docs/orders-and-fulfillment#doc","headline":"Orders and Fulfillment","description":"How to view, fulfill, and refund orders. Includes guidance on shipping carriers, tracking, and communicating with customers.","url":"https://birrstore.hostless.app/docs/orders-and-fulfillment","mainEntityOfPage":{"@type":"WebPage","@id":"https://birrstore.hostless.app/docs/orders-and-fulfillment"},"author":{"@type":"Organization","name":"Storelink by BirrCommerce","url":"https://birrstore.hostless.app"},"publisher":{"@type":"Organization","name":"Storelink by BirrCommerce","url":"https://birrstore.hostless.app"},"articleSection":"Orders","datePublished":"2026-12-24T22:00:39.182Z","dateModified":"2026-12-24T22:00:37.127Z"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://birrstore.hostless.app/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://birrstore.hostless.app/docs"},{"@type":"ListItem","position":3,"name":"Orders and Fulfillment","item":"https://birrstore.hostless.app/docs/orders-and-fulfillment"}]}</script><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('bs-theme');
+          if (!t) t = 'light';
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><!-- Bismillah (Round 32 Nova) — Sora display + Outfit body (was Inter) --><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/_astro/_slug_.nCO4IIgl.css">
+<link rel="stylesheet" href="/_astro/index.iBE1Bh_4.css">
+<link rel="stylesheet" href="/_astro/_slug_.m0gRCkHF.css"><script type="module" src="/_astro/page.sJrt8mpm.js"></script></head> <body class="antialiased"> <!-- Bismillah (Task 30-CHROME) — keyboard skip link: hidden until focused,
+         first tabbable element on every marketing page. --> <a href="#mk-main" class="mk-skip-link">Skip to content</a>  <!-- Bismillah (owner directive) — Android header fit: the right rail
+         (toggle + signup + menu) can never push the menu trigger off the
+         viewport edge. is:global for the runtime-mounted theme toggle. -->  <!-- Mobile full-screen overlay menu — premium mosaic --> <div id="mk-menu-overlay" class="fixed inset-0 z-50 md:hidden" data-state="closed" aria-hidden="true"> <div class="absolute inset-0 bg-[var(--bg)] backdrop-blur-xl" data-menu-bg></div> <div class="relative flex h-full flex-col overflow-y-auto px-6 pt-6 pb-10" data-menu-scroll> <div class="flex items-center justify-between"> <div class="flex items-center gap-2.5"> <img src="/brand/nova-mark.svg" alt="Storelink logo" width="32" height="32" class="h-8 w-8 rounded-[10px] shadow-sm"> <span class="font-display text-base font-bold tracking-tight">Menu</span> </div> <button id="mk-menu-close" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] shadow-sm transition-smooth hover:bg-[var(--surface-2)]" aria-label="Close menu"> <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M18 6 6 18M6 6l12 12"></path> </svg> </button> </div> <nav class="mt-8 flex shrink-0 flex-col gap-1"> <!-- Bismillah (2026-09-25, owner directive) — mobile FEATURES MEGA FIRST:
+               the features mega menu is the FIRST item of the mobile sidebar,
+               directly before the pricing item — never tucked after the beta
+               teaser card. The item expands inline to the full domain grid. --> <div class="card-clean-flat overflow-hidden"> <button id="mfeat-trigger" type="button" aria-expanded="false" aria-controls="mfeat-panel" class="flex w-full items-center gap-3 p-4 text-left"> <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style="background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary);"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .962 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.962 0z"/></svg> </span> <span class="min-w-0 flex-1"> <span class="block text-sm font-semibold">Features</span> <span class="block text-[11px] text-[var(--text-muted)]">Everything included — tap to explore</span> </span> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--text-muted)] transition-transform duration-300" id="mfeat-chevron" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg> </button> <div id="mfeat-panel" data-state="closed" class="border-t border-[var(--border-subtle)]" style="display: none;"> <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 p-2"> <a href="/features#f-store" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> <span class="min-w-0 truncate">Store Management</span> </a><a href="/features#f-themes" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg> <span class="min-w-0 truncate">Storefront &amp; Themes</span> </a><a href="/features#f-payments" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg> <span class="min-w-0 truncate">Payments &amp; Checkout</span> </a><a href="/features/project-management" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg> <span class="min-w-0 truncate">Project Management</span> </a><a href="/features/google-business-profile" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> <span class="min-w-0 truncate">Google Business Profile</span> </a><a href="/features#f-analytics" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg> <span class="min-w-0 truncate">Analytics &amp; Insights</span> </a><a href="/features#f-platform" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2Z"/><circle cx="12" cy="12" r="3"/></svg> <span class="min-w-0 truncate">Platform &amp; Account</span> </a><a href="/features#f-ai" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .962 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.962 0z"/></svg> <span class="min-w-0 truncate">AI Assistant &amp; Agents</span> </a><a href="/features#f-content" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg> <span class="min-w-0 truncate">Content Studio</span> </a><a href="/features#f-social" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> <span class="min-w-0 truncate">Social Media Suite</span> </a><a href="/features#f-email" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg> <span class="min-w-0 truncate">Email Marketing</span> </a><a href="/features#f-crm" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> <span class="min-w-0 truncate">CRM &amp; Relationships</span> </a><a href="/features#f-experience" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg> <span class="min-w-0 truncate">Customer Experience</span> </a> <a href="/features" data-menu-link class="col-span-2 mt-1 flex items-center justify-center gap-1 rounded-lg px-2 py-2 text-[12px] font-bold text-[var(--primary)]" style="background: color-mix(in srgb, var(--primary) 8%, transparent);">
+See all features
+<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg> </a> </div> </div> </div> <!-- Pricing sits directly AFTER the features mega (owner order), and the
+               navLinks below exclude Pricing on mobile so it never duplicates. --> <a href="/pricing" class="card-clean-flat hover-lift mt-3 flex items-center gap-3 p-4"> <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style="background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent);"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg> </span> <span class="min-w-0 flex-1"> <span class="block text-sm font-semibold">Pricing</span> <span class="block text-[11px] text-[var(--text-muted)]">Flat &amp; fair</span> </span> </a> <a href="/blog" class="group flex items-baseline justify-between border-b border-[var(--border-subtle)] py-4" data-menu-link style="transition-delay:0ms"> <span class="font-display text-[34px] font-bold leading-none tracking-tight text-[var(--text)] transition-smooth group-hover:text-brand-gradient sm:text-[40px]"> Journal </span> <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" class="text-[var(--text-faint)] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[var(--primary)]" aria-hidden="true"> <path d="M7 17 17 7M7 7h10v10"></path> </svg> </a><a href="/docs" class="group flex items-baseline justify-between border-b border-[var(--border-subtle)] py-4" data-menu-link style="transition-delay:40ms"> <span class="font-display text-[34px] font-bold leading-none tracking-tight text-[var(--text)] transition-smooth group-hover:text-brand-gradient sm:text-[40px]"> Docs </span> <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" class="text-[var(--text-faint)] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[var(--primary)]" aria-hidden="true"> <path d="M7 17 17 7M7 7h10v10"></path> </svg> </a><a href="/about" class="group flex items-baseline justify-between border-b border-[var(--border-subtle)] py-4" data-menu-link style="transition-delay:80ms"> <span class="font-display text-[34px] font-bold leading-none tracking-tight text-[var(--text)] transition-smooth group-hover:text-brand-gradient sm:text-[40px]"> About </span> <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" class="text-[var(--text-faint)] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[var(--primary)]" aria-hidden="true"> <path d="M7 17 17 7M7 7h10v10"></path> </svg> </a> </nav> <!-- Bismillah (2026-09-23) — Beta launch banner in the mobile menu
+             (owner directive: richer public sidebar with beta mega menu).
+             Sits AFTER the features mega + pricing (2026-09-25 re-order). --> <a href="/waitlist" class="relative mt-6 block shrink-0 overflow-hidden rounded-2xl p-5 press-scale" style="background: var(--brand-gradient);" data-menu-beta-card> <p class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-white"> <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> Beta launch · Rolling onboarding
+</p> <p class="mt-2.5 text-lg font-bold leading-snug tracking-tight text-white">Founding merchant pricing — EUR 1.00 / 6 mo</p> <p class="mt-1 text-xs text-white/90">Locked forever for waitlist merchants. Reserve your spot.</p> <span class="mt-3.5 inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-bold text-[var(--brand-1)] shadow-md">
+Join the waitlist
+<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg> </span> </a> <script>
+          // Bismillah — mobile features mega accordion.
+          (function () {
+            var t = document.getElementById('mfeat-trigger');
+            var pn = document.getElementById('mfeat-panel');
+            var ch = document.getElementById('mfeat-chevron');
+            if (!t || !pn) return;
+            t.addEventListener('click', function () {
+              var open = pn.style.display !== 'none';
+              pn.style.display = open ? 'none' : 'block';
+              t.setAttribute('aria-expanded', String(!open));
+              if (ch) ch.style.transform = open ? '' : 'rotate(180deg)';
+            });
+          })();
+        </script> <!-- Secondary quick links --> <div class="mt-4 grid shrink-0 grid-cols-4 gap-2 border-t border-[var(--border-subtle)] pt-4"> <a href="/compare" class="rounded-full px-2 py-2.5 text-center text-xs font-medium text-[var(--text-muted)] transition-smooth hover:bg-[var(--surface-2)] hover:text-[var(--text)]" data-menu-link>Compare</a> <a href="/faq" class="rounded-full px-2 py-2.5 text-center text-xs font-medium text-[var(--text-muted)] transition-smooth hover:bg-[var(--surface-2)] hover:text-[var(--text)]" data-menu-link>FAQ</a> <a href="/contact" class="rounded-full px-2 py-2.5 text-center text-xs font-medium text-[var(--text-muted)] transition-smooth hover:bg-[var(--surface-2)] hover:text-[var(--text)]" data-menu-link>Contact</a> <a href="/docs" class="rounded-full px-2 py-2.5 text-center text-xs font-medium text-[var(--text-muted)] transition-smooth hover:bg-[var(--surface-2)] hover:text-[var(--text)]" data-menu-link>Docs</a> </div> <div class="mt-auto shrink-0 space-y-3 pt-4"> <!-- Bismillah — mobile overlay mirrors the intelligent rail: a
+               logged-in visitor lands on their dashboard, guests see Launch. --> <script type="module">function c(t){const e=document.documentElement;e.classList.add("theme-transition"),e.setAttribute("data-theme",t),setTimeout(()=>e.classList.remove("theme-transition"),250);const o=document.querySelector(".theme-icon-sun"),n=document.querySelector(".theme-icon-moon");o&&n&&(o.classList.toggle("hidden",t==="light"),n.classList.toggle("hidden",t==="dark"))}function d(){const t=document.getElementById("theme-toggle");if(!t)return;const e=document.documentElement.getAttribute("data-theme")||"light";c(e),t.addEventListener("click",()=>{const n=(document.documentElement.getAttribute("data-theme")||"light")==="dark"?"light":"dark";localStorage.setItem("bs-theme",n),c(n)})}document.readyState!=="loading"?d():document.addEventListener("DOMContentLoaded",d);</script> <a href="/signup" class="btn-brand flex items-center justify-center gap-2 rounded-xl px-5 py-4 text-base font-semibold btn-press">
+Launch
+<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg> </a> <div class="flex items-center justify-between text-sm text-[var(--text-muted)]"> <a href="/login" class="link-underline">Sign in</a> <button id="theme-toggle" type="button" class="inline-flex items-center justify-center rounded-full p-2 transition-colors hover:bg-black/5 dark:hover:bg-white/10 " aria-label="Toggle dark mode" data-toggle> <svg class="theme-icon-sun hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path> </svg> <svg class="theme-icon-moon hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path> </svg> </button>  </div>  </div> </div> </div> <main id="mk-main" class="pt-16">  <div class="docs-root" data-docs-root="1" data-docs-current="orders-and-fulfillment"> <!-- Bismillah (Task 4-c, a11y): keyboard users skip the chrome straight
+         to the content column; target is the main slot wrapper below. --> <a href="#dcs-main" class="dcs-skip">Skip to content</a> <!-- Reading progress --> <div id="dcs-progress" class="dcs-progress" aria-hidden="true"></div> <!-- ============ TOPBAR ============ --> <header class="dcs-topbar" data-docs-topbar="1"> <div class="dcs-topbar-inner"> <button type="button" id="dcs-drawer-open-btn" class="dcs-icon-btn dcs-drawer-open-btn" aria-label="Open docs navigation" aria-expanded="false" aria-controls="dcs-sidebar"> <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18"/></svg> </button> <a href="/" class="dcs-brand"> <img src="/brand/nova-mark.svg" alt="Storelink by BirrCommerce logo" width="26" height="26" style="border-radius:7px" loading="lazy"> <!-- Bismillah (2026-11-15 owner directive): the docs topbar still read
+               "BirrStore" — retired name. It now carries the OFFICIAL brand:
+               Storelink by BirrCommerce, identical mark to the marketing header. --> <span class="dcs-brand-stack"> <span>Storelink</span> <span class="dcs-brand-sub">by BirrCommerce</span> </span> <span class="dcs-brand-badge">Docs</span> </a> <div class="flex-1"></div> <button type="button" id="dcs-search-open" class="dcs-search-btn" aria-label="Search the docs" aria-haspopup="dialog" aria-expanded="false"> <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> <span class="hidden sm:inline dcs-search-label">Search docs</span> <span class="dcs-kbd hidden md:inline" aria-hidden="true">Ctrl K</span> </button> <div class="hidden sm:block" data-bs-lang-selector></div> <button id="theme-toggle" type="button" class="inline-flex items-center justify-center rounded-full p-2 transition-colors hover:bg-black/5 dark:hover:bg-white/10 shrink-0" aria-label="Toggle dark mode" data-toggle> <svg class="theme-icon-sun hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path> </svg> <svg class="theme-icon-moon hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path> </svg> </button>  <a href="/signup" class="hidden md:inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-[13px] font-bold text-white" style="background: var(--brand-1, #05B34D);">
+Start free
+</a> </div> </header> <!-- ============ SHELL ============ --> <div class="dcs-shell dcs-shell-toc" style="padding-top:2rem;"> <!-- Sidebar: sticky rail on desktop, slide-in drawer on mobile --> <aside id="dcs-sidebar" class="dcs-sidebar" data-docs-sidebar="1" aria-label="Docs navigation"> <div class="flex items-center justify-between gap-2"> <a href="/docs" class="inline-flex items-center gap-1.5 rounded-full px-2 py-1.5 text-[13px] font-bold text-[var(--text)] hover:bg-[var(--surface-2)]"> <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg> All guides
+</a> <button type="button" id="dcs-drawer-close" class="dcs-icon-btn dcs-drawer-close" aria-label="Close docs navigation"> <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg> </button> </div> <div class="relative mt-3"> <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span> <input id="dcs-filter" type="search" placeholder="Filter guides…" aria-label="Filter documentation" class="w-full rounded-xl py-2 pl-9 pr-3 text-[13px] outline-none transition-colors" style="border:1px solid var(--border); background:var(--surface-2); color:var(--text);"> </div> <nav id="dcs-nav" class="mt-4 space-y-3" data-docs-nav="1" data-docs-count="7"> <details class="dcs-cat"> <summary> <span class="inline-flex items-center gap-1.5 min-w-0"> <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="dcs-caret" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg> <span class="truncate">Basics</span> </span> <span class="dcs-cat-count">1</span> </summary> <div class="doc-cat-links mt-1 space-y-0.5 pl-1"> <a href="/docs/getting-started" data-navtitle="getting started" class="dcs-link "> <span class="min-w-0 truncate">Getting Started</span> <span class="dcs-mins">1m</span> </a> </div> </details><details class="dcs-cat"> <summary> <span class="inline-flex items-center gap-1.5 min-w-0"> <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="dcs-caret" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg> <span class="truncate">Storefront</span> </span> <span class="dcs-cat-count">1</span> </summary> <div class="doc-cat-links mt-1 space-y-0.5 pl-1"> <a href="/docs/choosing-a-theme" data-navtitle="choosing a theme" class="dcs-link "> <span class="min-w-0 truncate">Choosing a Theme</span> <span class="dcs-mins">1m</span> </a> </div> </details><details class="dcs-cat"> <summary> <span class="inline-flex items-center gap-1.5 min-w-0"> <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="dcs-caret" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg> <span class="truncate">Catalog</span> </span> <span class="dcs-cat-count">1</span> </summary> <div class="doc-cat-links mt-1 space-y-0.5 pl-1"> <a href="/docs/managing-products" data-navtitle="managing products" class="dcs-link "> <span class="min-w-0 truncate">Managing Products</span> <span class="dcs-mins">1m</span> </a> </div> </details><details class="dcs-cat" open> <summary> <span class="inline-flex items-center gap-1.5 min-w-0"> <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="dcs-caret" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg> <span class="truncate">Orders</span> </span> <span class="dcs-cat-count">1</span> </summary> <div class="doc-cat-links mt-1 space-y-0.5 pl-1"> <a href="/docs/orders-and-fulfillment" data-navtitle="orders and fulfillment" class="dcs-link dcs-active" aria-current="page"> <span class="min-w-0 truncate">Orders and Fulfillment</span> <span class="dcs-mins">1m</span> </a> </div> </details><details class="dcs-cat"> <summary> <span class="inline-flex items-center gap-1.5 min-w-0"> <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="dcs-caret" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg> <span class="truncate">Domains</span> </span> <span class="dcs-cat-count">1</span> </summary> <div class="doc-cat-links mt-1 space-y-0.5 pl-1"> <a href="/docs/custom-domains" data-navtitle="custom domains" class="dcs-link "> <span class="min-w-0 truncate">Custom Domains</span> <span class="dcs-mins">1m</span> </a> </div> </details><details class="dcs-cat"> <summary> <span class="inline-flex items-center gap-1.5 min-w-0"> <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="dcs-caret" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg> <span class="truncate">Settings</span> </span> <span class="dcs-cat-count">1</span> </summary> <div class="doc-cat-links mt-1 space-y-0.5 pl-1"> <a href="/docs/shipping-and-taxes" data-navtitle="shipping and taxes" class="dcs-link "> <span class="min-w-0 truncate">Shipping and Taxes</span> <span class="dcs-mins">1m</span> </a> </div> </details><details class="dcs-cat"> <summary> <span class="inline-flex items-center gap-1.5 min-w-0"> <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="dcs-caret" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg> <span class="truncate">Insights</span> </span> <span class="dcs-cat-count">1</span> </summary> <div class="doc-cat-links mt-1 space-y-0.5 pl-1"> <a href="/docs/analytics-overview" data-navtitle="analytics overview" class="dcs-link "> <span class="min-w-0 truncate">Analytics Overview</span> <span class="dcs-mins">1m</span> </a> </div> </details> <p id="dcs-nav-empty" class="hidden px-3 py-2 text-xs text-[var(--text-faint)]">No guides match your filter.</p> </nav> <div class="mt-6 rounded-2xl p-4 text-[12.5px] leading-relaxed" style="border:1px solid var(--border); background:var(--surface-2);"> <p class="font-bold text-[var(--text)]">Guided tours</p> <p class="mt-1 text-[var(--text-muted)]">Every dashboard area has a spotlight walkthrough. Sign in and open <a href="/dashboard/tutorials" class="font-semibold underline" style="color:var(--brand-1,#05B34D)">Tutorials & Docs</a>.</p> </div> </aside> <div id="dcs-backdrop" class="dcs-backdrop" aria-hidden="true"></div> <!-- Main content --> <div class="min-w-0" id="dcs-main" data-docs-main="1">   <article class="dcs-article" data-docs-page="doc" data-docs-slug="orders-and-fulfillment" data-docs-category="Orders"> <!-- Inline TOC (below xl; the right rail takes over on wide screens) -->  <nav aria-label="Breadcrumb" class="text-[12px] text-[var(--text-faint)]"> <a href="/" class="hover:underline" style="color:inherit">Home</a> <span aria-hidden="true"> / </span> <a href="/docs" class="hover:underline" style="color:inherit">Docs</a> <span aria-hidden="true"> / </span> <span>Orders</span> <span aria-hidden="true"> / </span> <span class="font-semibold text-[var(--text)]">Orders and Fulfillment</span> </nav> <header class="mt-4"> <span class="inline-block rounded-full px-3 py-1 text-[10.5px] font-bold uppercase tracking-wider" style="background: color-mix(in srgb, var(--brand-1,#05B34D) 10%, transparent); color: var(--brand-1,#05B34D);"> Orders </span> <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">Orders and Fulfillment</h1>  <p class="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--text-faint)]"> <span class="inline-flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 1 min read</span> <span aria-hidden="true">·</span> <span>updated Dec 24, 2026</span> <span aria-hidden="true">·</span> <a href="/dashboard/tutorials" class="inline-flex items-center gap-1 font-semibold" style="color: var(--brand-1,#05B34D);"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg> guided tours in your dashboard
+</a> </p> </header>  <div class="dcs-prose mt-8 max-w-none"><p style="margin:.8em 0;line-height:1.75">How to view, fulfill, and refund orders. Includes guidance on shipping carriers, tracking, and communicating with customers.</p></div> <!-- Prev / next --> <nav class="mt-12 grid gap-3 sm:grid-cols-2" style="border-top: 1px solid var(--border); padding-top: 20px;" aria-label="Doc pagination"> <a href="/docs/managing-products" class="dcs-pager" rel="prev"> <p class="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[var(--text-faint)]"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Previous</p> <p class="mt-1 font-semibold text-[var(--text)]">Managing Products</p> </a> <a href="/docs/custom-domains" class="dcs-pager sm:text-right" rel="next"> <p class="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[var(--text-faint)] sm:justify-end">Next <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p> <p class="mt-1 font-semibold text-[var(--text)]">Custom Domains</p> </a> </nav>  <!-- Helpfulness feedback --> <div id="doc-helpful" class="mt-10 rounded-2xl p-5 text-center" style="border: 1px solid var(--border);"> <p class="text-sm font-bold text-[var(--text)]" id="dh-q">Was this guide helpful?</p> <div id="dh-btns" class="mt-3 flex items-center justify-center gap-3"> <button type="button" class="dh-vote rounded-full px-5 py-2 text-sm font-bold text-white" data-helpful="1" style="background: var(--brand-gradient);">Yes, it helped</button> <button type="button" class="dh-vote rounded-full px-5 py-2 text-sm font-bold text-[var(--text)]" data-helpful="0" style="border:1px solid var(--border-strong);">Not really</button> </div> <textarea id="dh-comment" rows="2" class="mt-3 hidden w-full rounded-xl p-2.5 text-sm" style="border:1px solid var(--border-strong); background:var(--surface); color:var(--text);" placeholder="What was missing? (optional)"></textarea> <button type="button" id="dh-send" class="mt-2 hidden rounded-full px-4 py-2 text-xs font-bold text-white" style="background: var(--brand-1,#05B34D);">Send</button> <p id="dh-thanks" class="mt-3 hidden text-sm font-semibold" style="color: var(--brand-1,#05B34D);">JazakALLAHu khayran — feedback recorded.</p> </div> <div class="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl p-5 sm:flex-row" style="background: var(--surface-2);"> <p class="text-sm font-semibold text-[var(--text)]">Ready to build your store?</p> <div class="flex items-center gap-3"> <button type="button" id="doc-top-btn" class="rounded-full px-4 py-2.5 text-sm font-semibold text-[var(--text)]" style="border:1px solid var(--border-strong); background:var(--surface);">Back to top</button> <a href="/signup" class="rounded-xl px-5 py-2.5 text-sm font-semibold text-white" style="background: var(--brand-1,#05B34D);">Launch your store</a> </div> </div> </article>  <script type="module">(function(){var a=Array.prototype.slice.call(document.querySelectorAll('.dcs-toc[data-docs-toc="1"] .dcs-toc-link')),m=a.map(function(t){return document.getElementById(t.getAttribute("data-toc"))}).filter(Boolean);function l(){var t=(window.scrollY||0)+120,n=null;m.forEach(function(e){e.offsetTop<=t&&(n=e.id)}),a.forEach(function(e){var o=e.getAttribute("data-toc")===n;e.classList.toggle("dcs-toc-on",o)})}document.addEventListener("scroll",l,{passive:!0}),l(),document.querySelectorAll('a[href^="#"]').forEach(function(t){t.addEventListener("click",function(n){var e=t.getAttribute("href")||"",o=e.slice(1),u=document.getElementById(o);if(u){n.preventDefault();var f=u.getBoundingClientRect().top+window.scrollY-80;window.scrollTo({top:f,behavior:"smooth"}),history.replaceState(null,"","#"+o)}})});var r=document.getElementById("doc-top-btn");r&&r.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});var c=document.getElementById("doc-helpful");if(!c)return;var h=(document.querySelector("[data-docs-slug]")||{}).getAttribute?document.querySelector("[data-docs-slug]").getAttribute("data-docs-slug"):location.pathname.split("/").pop()||"",d=0;c.querySelectorAll(".dh-vote").forEach(function(t){t.addEventListener("click",function(){d=Number(t.getAttribute("data-helpful")),c.querySelectorAll(".dh-vote").forEach(function(o){o.style.opacity=d===Number(o.getAttribute("data-helpful"))?"1":".45"});var n=document.getElementById("dh-comment"),e=document.getElementById("dh-send");d?s(d,""):(n.classList.remove("hidden"),e.classList.remove("hidden"),n.focus())})});var i=document.getElementById("dh-send");i&&i.addEventListener("click",function(){var t=document.getElementById("dh-comment");s(0,(t.value||"").slice(0,600))});function s(t,n){fetch("/api/docs/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({slug:h,helpful:!!t,comment:n})}).then(function(e){return e.json()}).then(function(){document.getElementById("dh-btns").classList.add("hidden"),document.getElementById("dh-comment").classList.add("hidden"),document.getElementById("dh-send").classList.add("hidden"),document.getElementById("dh-thanks").classList.remove("hidden")}).catch(function(){document.getElementById("dh-thanks").textContent="Network hiccup — please try again.",document.getElementById("dh-thanks").classList.remove("hidden")})}})();</script>  </div> <!-- Right rail TOC (xl+) --> <aside class="dcs-toc" aria-label="On this page">  </aside> </div> <!-- ============ SEARCH MODAL ============ --> <div id="dcs-modal" class="dcs-modal" role="dialog" aria-modal="true" aria-label="Search the documentation" data-docs-search="1"> <div class="dcs-panel"> <div class="dcs-panel-input"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> <input id="dcs-search-input" type="text" placeholder="Search guides — try payments, refunds, domains…" autocomplete="off" aria-label="Search query"> <button type="button" id="dcs-search-close" class="dcs-icon-btn" aria-label="Close search" style="width:30px;height:30px;"> <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg> </button> </div> <div id="dcs-results" class="dcs-results" role="listbox" aria-label="Search results"></div> <div class="dcs-panel-foot"> <span><span class="dcs-kbd" aria-hidden="true">↑</span> <span class="dcs-kbd" aria-hidden="true">↓</span> navigate</span> <span><span class="dcs-kbd" aria-hidden="true">↵</span> open</span> <span><span class="dcs-kbd" aria-hidden="true">Esc</span> close</span> <span class="ml-auto" id="dcs-hits-note" aria-live="polite">7 guides indexed</span> </div> </div> </div> </div> <script type="application/json" id="dcs-search-index">[{"slug":"getting-started","title":"Getting Started","category":"Basics","excerpt":"","minutes":1,"headings":[]},{"slug":"choosing-a-theme","title":"Choosing a Theme","category":"Storefront","excerpt":"","minutes":1,"headings":[]},{"slug":"managing-products","title":"Managing Products","category":"Catalog","excerpt":"","minutes":1,"headings":[]},{"slug":"orders-and-fulfillment","title":"Orders and Fulfillment","category":"Orders","excerpt":"","minutes":1,"headings":[]},{"slug":"custom-domains","title":"Custom Domains","category":"Domains","excerpt":"","minutes":1,"headings":[]},{"slug":"shipping-and-taxes","title":"Shipping and Taxes","category":"Settings","excerpt":"","minutes":1,"headings":[]},{"slug":"analytics-overview","title":"Analytics Overview","category":"Insights","excerpt":"","minutes":1,"headings":[]}]</script> <script type="module" src="/_astro/DocsLayout.astro_astro_type_script_index_0_lang.CJHdJfbU.js"></script>  </main> <!-- Bismillah (Task 30-CHROME, owner directive: fully redesign the
+         public footer, modern + enterprise) — same sections, same links,
+         same ids (mk-newsletter handler untouched); elevated: soft brand
+         wash, gradient-ticked column heads, pill newsletter field,
+         framed social buttons, legal row, masked wordmark. Tokens only. --> <footer class="mk-footer relative mt-24 overflow-hidden border-t border-[var(--border)] bg-[var(--surface-2)]"> <div class="absolute inset-x-0 top-0 h-px gradient-line"></div> <div class="mk-footer-wash pointer-events-none absolute inset-0" aria-hidden="true"></div> <div class="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8"> <!-- Top: brand + newsletter --> <div class="grid gap-12 py-14 lg:grid-cols-[1.4fr_1fr] lg:gap-20 lg:py-16"> <div class="max-w-md"> <a href="/" class="inline-flex items-center gap-2.5"> <span class="mk-foot-mark inline-flex"> <img src="/brand/store-mark-mono.svg" alt="Storelink by BirrCommerce logo" width="32" height="32" class="h-8 w-8"> </span> <span class="inline-flex flex-col items-start leading-none"> <span class="font-display text-lg font-bold tracking-tight"><span class="text-brand-gradient">Storelink</span></span> <span class="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--text-faint)]">by BirrCommerce</span> </span> </a> <p class="mk-foot-mission mt-5 text-[15px] leading-relaxed text-[var(--text-muted)]">
+The commerce platform with Shariah-compliant primitives, radical theme diversity, and a mobile-native merchant experience.
+</p> <!-- Bismillah (2026-09-21): admin-configured social handles only —
+                   nothing is hard-coded anymore; unconfigured icons never render. -->  </div> <!-- Newsletter — id mk-newsletter + the JS handler below are
+                 UNTOUCHED (owner directive); only presentation classes changed. --> <div class="lg:border-l lg:border-[var(--border)] lg:pl-12"> <p class="mk-foot-kicker">Newsletter</p> <p class="mk-foot-news-title font-display text-sm font-semibold uppercase tracking-wider text-[var(--text)]">The Dispatch</p> <p class="mt-2 text-sm text-[var(--text-muted)]">Product updates, commerce notes, and new theme drops. No spam, ever.</p> <form id="mk-newsletter" class="mt-5"> <div class="mk-news-wrap"> <input type="email" name="email" required placeholder="you@studio.com" class="input-clean mk-news-input flex-1"> <button type="submit" class="btn-brand mk-news-btn inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-3 text-sm font-semibold btn-press">
+Subscribe
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg> </button> </div> </form> <p class="mk-news-legal mt-3 text-xs text-[var(--text-faint)]">By subscribing, you agree to our Terms and Privacy Policy.</p> </div> </div> <!-- Middle: link columns — every original link preserved --> <div class="mk-foot-grid grid grid-cols-2 gap-x-8 gap-y-10 border-t border-[var(--border)] py-12 sm:grid-cols-4"> <div class="mk-foot-col"> <p class="mk-foot-head font-display text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">Product</p> <ul class="mt-4 space-y-3 text-sm"> <li><a href="/features" class="mk-foot-link">Features</a></li> <li><a href="/pricing" class="mk-foot-link">Pricing</a></li> <li><a href="/compare" class="mk-foot-link">Compare</a></li> <li><a href="/dashboard/theme" class="mk-foot-link">Themes</a></li> </ul> </div> <div class="mk-foot-col"> <p class="mk-foot-head font-display text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">Resources</p> <ul class="mt-4 space-y-3 text-sm"> <li><a href="/docs" class="mk-foot-link">Documentation</a></li> <li><a href="/blog" class="mk-foot-link">Journal</a></li> <li><a href="/faq" class="mk-foot-link">FAQ</a></li> <li><a href="/contact" class="mk-foot-link">Contact</a></li> </ul> </div> <div class="mk-foot-col"> <p class="mk-foot-head font-display text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">Company</p> <ul class="mt-4 space-y-3 text-sm"> <li><a href="/about" class="mk-foot-link">About</a></li> <li><a href="/legal/terms" class="mk-foot-link">Terms</a></li> <li><a href="/legal/privacy" class="mk-foot-link">Privacy</a></li> <li><a href="/legal/cookies" class="mk-foot-link">Cookies</a></li> <li><a href="/legal/shariah" class="mk-foot-link inline-flex items-center gap-1.5"> <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path></svg>
+Shariah Compliancy
+</a></li> </ul> </div> <div class="mk-foot-col"> <p class="mk-foot-head font-display text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">Get started</p> <ul class="mt-4 space-y-3 text-sm"> <li><a href="/signup" class="mk-foot-link">Create account</a></li> <li><a href="/login" class="mk-foot-link">Sign in</a></li> <li><a href="/dashboard" class="mk-foot-link">Dashboard</a></li> </ul> </div> </div> <!-- Bottom: copyright + legal row + huge masked wordmark --> <div class="border-t border-[var(--border)] py-10"> <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"> <p class="text-xs text-[var(--text-faint)]">
+&copy; 1448 AH - 2026 Storelink by BirrCommerce. Crafted with care. All rights reserved.
+</p> <div class="mk-foot-legal flex flex-wrap items-center gap-x-5 gap-y-2"> <a href="/legal/terms">Terms</a> <a href="/legal/privacy">Privacy</a> <a href="/legal/cookies">Cookies</a> <a href="/legal/shariah">Shariah Compliancy</a> </div> </div> <div aria-hidden="true" class="pointer-events-none mt-8 select-none overflow-hidden"> <p class="mk-foot-wordmark font-display text-[18vw] font-black leading-[0.8] tracking-tighter text-transparent lg:text-[180px]" style="-webkit-text-stroke: 1px var(--border-strong);">Storelink</p> </div> </div> </div> </footer> <div id="global-preloader" class="mk-preloader" role="status" aria-label="Loading"> <div class="mk-preloader-glow" aria-hidden="true"></div> <div class="mk-preloader-card"> <div class="mk-preloader-mark-wrap" aria-hidden="true"> <span class="mk-preloader-halo"></span> <img src="/brand/nova-mark.svg" alt="" width="52" height="52" class="mk-preloader-mark" loading="eager"> </div> <p class="mk-preloader-brand">Storelink<span>by BirrCommerce</span></p> <div class="mk-preloader-track" aria-hidden="true"> <div class="mk-preloader-bar"><i class="mk-preloader-shine"></i></div> </div> <p class="mk-preloader-note">Loading</p> </div> </div>  <!-- Unified toast host — Nova bottom-center stacked pills (styled in global.css) --> <div id="toast-container" aria-live="polite" role="status"></div> <!-- Modal container — Nova: token surfaces, bottom sheet on mobile --> <div id="modal-container" class="fixed inset-0 z-[110] hidden"> <div id="modal-backdrop" class="absolute inset-0 nv-modal-backdrop"></div> <div class="absolute inset-0 flex items-end md:items-center justify-center md:p-4"> <div id="modal-content" class="nv-modal-card relative w-full md:max-w-md p-6 pb-7 md:rounded-[26px] rounded-t-[30px]"> <div class="nv-sheet-grab md:hidden" aria-hidden="true"></div> <button id="modal-close" type="button" class="nv-modal-close" aria-label="Close"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg> </button> <h3 id="modal-title" class="text-lg font-bold" style="font-family: var(--font-display); color: var(--text);"></h3> <p id="modal-message" class="mt-2 text-sm leading-relaxed" style="color: var(--text-secondary);"></p> <div id="modal-actions" class="mt-6 flex gap-2 md:justify-end [&>button]{flex:1}" style="display:flex;gap:8px;"></div> </div> </div> </div>  <script>
+  // ============ NOVA UNIFIED TOAST SYSTEM ============
+  // One API for the whole platform: window.showToast(message, type, opts).
+  // Legacy aliases (uishopToast, AppUI.toast when loaded) delegate here, so
+  // the platform now has ONE toast design instead of three. All four
+  // variants styled; auto-dismiss with live progress bar; tap to dismiss.
+  (function () {
+    var ICONS = {
+      success: '<path d="M20 6 9 17l-5-5"/>',
+      error: '<path d="M18 6 6 18M6 6l12 12"/>',
+      warning: '<path d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>',
+      info: '<path d="M12 8h.01M12 11v5"/><circle cx="12" cy="12" r="9"/>'
+    };
+    window.showToast = function (message, type, opts) {
+      type = type || 'success';
+      opts = opts || {};
+      var host = document.getElementById('toast-container');
+      if (!host) return;
+      var toast = document.createElement('div');
+      toast.className = 'nv-toast ' + type;
+      toast.setAttribute('role', 'status');
+      var icon = ICONS[type] || ICONS.success;
+      var duration = opts.duration || 3600;
+      toast.innerHTML =
+        '<span class="nv-toast-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + icon + '</svg></span>' +
+        '<div class="flex-1 min-w-0">' + message + '</div>' +
+        '<span class="nv-toast-bar" aria-hidden="true"><i style="animation-duration:' + duration + 'ms"></i></span>';
+      var dismiss = function () {
+        if (toast.dataset.out === 'true') return;
+        toast.dataset.out = 'true';
+        toast.classList.add('out');
+        setTimeout(function () { toast.remove(); }, 200);
+      };
+      toast.addEventListener('click', dismiss);
+      host.appendChild(toast);
+      setTimeout(dismiss, duration);
+    };
+    // Legacy alias — every existing uishopToast(...) call now renders Nova.
+    window.uishopToast = window.showToast;
+  })();
+
+  // ============ NOVA MODAL SYSTEM ============
+  window.showModal = function (title, message, opts) {
+    opts = opts || {};
+    var container = document.getElementById('modal-container');
+    if (!container) return;
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-message').textContent = message;
+    var actions = document.getElementById('modal-actions');
+    actions.innerHTML = '';
+    if (opts.cancelText !== false) {
+      var cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.className = 'nv-modal-btn nv-modal-btn-ghost';
+      cancelBtn.textContent = opts.cancelText || 'Cancel';
+      cancelBtn.onclick = window.closeModal;
+      actions.appendChild(cancelBtn);
+    }
+    if (opts.confirmText) {
+      var confirmBtn = document.createElement('button');
+      confirmBtn.type = 'button';
+      var danger = opts.danger || (opts.confirmColor || '').toLowerCase().indexOf('ef4444') > -1 || (opts.confirmColor || '').toLowerCase().indexOf('dc2626') > -1;
+      confirmBtn.className = 'nv-modal-btn ' + (danger ? 'nv-modal-btn-danger' : 'nv-modal-btn-primary');
+      confirmBtn.textContent = opts.confirmText;
+      confirmBtn.onclick = function () {
+        if (opts.onConfirm) opts.onConfirm();
+        window.closeModal();
+      };
+      actions.appendChild(confirmBtn);
+    }
+    container.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  };
+  window.closeModal = function () {
+    var container = document.getElementById('modal-container');
+    if (!container) return;
+    container.classList.add('hidden');
+    document.body.style.overflow = '';
+  };
+  window.confirmAction = function (message, onConfirm, opts) {
+    opts = opts || {};
+    window.showModal(opts.title || 'Confirm', message, {
+      confirmText: opts.confirmText || 'Confirm',
+      cancelText: opts.cancelText || 'Cancel',
+      danger: opts.danger,
+      onConfirm: onConfirm,
+    });
+  };
+  window.alertMessage = function (message, opts) {
+    opts = opts || {};
+    window.showModal(opts.title || 'Notice', message, { cancelText: opts.closeText || 'OK' });
+  };
+  document.getElementById('modal-close')?.addEventListener('click', window.closeModal);
+  document.getElementById('modal-backdrop')?.addEventListener('click', window.closeModal);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') window.closeModal(); });
+
+  // ============ Submit feedback — AUTO-TOAST REMOVED (owner directive
+  // 2026-09-24 kept: no automatic noise toast on form submit). ============
+
+  // ============ Button Loader System (unchanged semantics, Nova visuals) ============
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-loader], a[data-loader], [role="button"][data-loader]');
+    if (!btn) return;
+    if (btn.disabled || btn.dataset.loading === 'true') return;
+    var orig = btn.innerHTML;
+    btn.dataset.loading = 'true';
+    btn.dataset.origHtml = orig;
+    var SPIN = '<svg class="animate-spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>';
+    setTimeout(function () {
+      btn.disabled = true;
+      btn.innerHTML = SPIN;
+    }, 0);
+    if (!btn.type || btn.type !== 'submit') {
+      setTimeout(function () {
+        if (btn.dataset.loading === 'true') {
+          btn.dataset.loading = 'false';
+          btn.disabled = false;
+          btn.innerHTML = orig;
+        }
+      }, 3000);
+    } else {
+      var phase2 = setTimeout(function () {
+        if (btn.dataset.loading === 'true' && btn.isConnected) {
+          btn.innerHTML = SPIN + '<span>Still saving…</span>';
+        }
+      }, 12000);
+      var giveUp = setTimeout(function () {
+        if (btn.dataset.loading === 'true' && btn.isConnected) {
+          btn.dataset.loading = 'false';
+          btn.disabled = false;
+          btn.innerHTML = orig;
+          if (window.uishopToast) window.uishopToast('Saving is taking unusually long. If nothing saved, check your connection and try again.', 'error');
+        }
+      }, 45000);
+      var done = function () { clearTimeout(phase2); clearTimeout(giveUp); };
+      window.addEventListener('pagehide', done, { once: true });
+      window.addEventListener('beforeunload', done, { once: true });
+    }
+  });
+
+  // ============ Hide global preloader (idempotent triple-trigger exit) ============
+  function hidePreloader() {
+    var pl = document.getElementById('global-preloader');
+    if (!pl || pl.dataset.done === 'true') return;
+    pl.dataset.done = 'true';
+    pl.classList.add('mk-preloader-done');
+    setTimeout(function () { if (pl.isConnected) pl.remove(); }, 420);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      requestAnimationFrame(hidePreloader);
+    });
+  } else {
+    requestAnimationFrame(hidePreloader);
+  }
+  window.addEventListener('load', function () { setTimeout(hidePreloader, 100); });
+  setTimeout(hidePreloader, 3000);
+</script> <script>
+      // Header scroll state — show clean white shadow on scroll
+      (function () {
+        var header = document.getElementById('mk-header');
+        if (!header) return;
+        var border = header.querySelector('[data-header-border]');
+        function onScroll() {
+          if (window.scrollY > 8) {
+            header.classList.add('glass-strong');
+            // Bismillah (Task 30-CHROME) — data-scrolled drives the compact
+            // 56px bar + deeper elevation (CSS below). Preserved behavior:
+            // glass, hairline gradient border, soft shadow.
+            header.setAttribute('data-scrolled', 'true');
+            header.style.boxShadow = 'var(--shadow-sm)';
+            if (border) border.style.opacity = '1';
+          } else {
+            header.classList.remove('glass-strong');
+            header.removeAttribute('data-scrolled');
+            header.style.boxShadow = '';
+            if (border) border.style.opacity = '0';
+          }
+        }
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+      })();
+
+      // Bismillah (Task 30-CHROME) — enterprise nav: mark the current page
+      // with aria-current="page" so the .mk-nav-link underline/pill state
+      // reflects where the visitor already is (keyboard + screen-reader
+      // friendly; purely additive, no link is added or removed).
+      (function () {
+        var path = window.location.pathname;
+        document.querySelectorAll('#mk-header [data-nav-link]').forEach(function (a) {
+          var href = a.getAttribute('href');
+          if (!href) return;
+          var target = href.split('#')[0];
+          var active = target === path || (target !== '/' && path.indexOf(target) === 0 && (path.charAt(target.length) === '/' || path.length === target.length));
+          if (active) a.setAttribute('aria-current', 'page');
+        });
+        var feat = document.querySelector('[data-mega-trigger][data-mega-panel-id="mk-features-panel"]');
+        if (feat && path.indexOf('/features') === 0) feat.setAttribute('aria-current', 'page');
+      })();
+
+      // Mobile menu
+      (function () {
+        var overlay = document.getElementById('mk-menu-overlay');
+        var trigger = document.getElementById('mk-menu-trigger');
+        var close = document.getElementById('mk-menu-close');
+        var bg = overlay?.querySelector('[data-menu-bg]');
+        var links = overlay?.querySelectorAll('[data-menu-link]');
+        if (!overlay || !trigger) return;
+
+        function open() {
+          overlay.setAttribute('data-state', 'open');
+          overlay.setAttribute('aria-hidden', 'false');
+          trigger.setAttribute('aria-expanded', 'true');
+          document.body.style.overflow = 'hidden';
+          requestAnimationFrame(function () {
+            links?.forEach(function (l) { l.style.opacity = '1'; l.style.transform = 'translateY(0)'; });
+          });
+        }
+        function closeMenu() {
+          links?.forEach(function (l) { l.style.opacity = '0'; l.style.transform = 'translateY(8px)'; });
+          overlay.setAttribute('data-state', 'closed');
+          overlay.setAttribute('aria-hidden', 'true');
+          trigger.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        }
+        trigger.addEventListener('click', open);
+        close?.addEventListener('click', closeMenu);
+        overlay.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', closeMenu);
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeMenu();
+        });
+        links?.forEach(function (l) { l.style.opacity = '0'; l.style.transform = 'translateY(8px)'; l.style.transition = 'opacity 360ms cubic-bezier(0.16,1,0.3,1), transform 360ms cubic-bezier(0.16,1,0.3,1)'; });
+      })();
+
+      // Bismillah (2026-09-24) — MEGA MENU interactions generalized: every
+      // [data-mega-root] (Features + Beta) toggles its own panel; only one
+      // panel is open at a time; outside-click, Escape and link-click close.
+      (function () {
+        var roots = Array.prototype.slice.call(document.querySelectorAll('[data-mega-root]'));
+        if (!roots.length) return;
+        function closeAll(exceptRoot) {
+          roots.forEach(function (r) {
+            if (r === exceptRoot) return;
+            var t = r.querySelector('[data-mega-trigger]');
+            var pn = r.querySelector('[data-mega-panel]');
+            var ch = r.querySelector('[data-mega-chevron]');
+            if (pn) pn.setAttribute('data-state', 'closed');
+            if (t) t.setAttribute('aria-expanded', 'false');
+            if (ch) ch.style.transform = '';
+          });
+        }
+        roots.forEach(function (root) {
+          var trigger = root.querySelector('[data-mega-trigger]');
+          var panel = root.querySelector('[data-mega-panel]');
+          var chevron = root.querySelector('[data-mega-chevron]');
+          if (!trigger || !panel) return;
+          function openMega() {
+            closeAll(root);
+            panel.setAttribute('data-state', 'open');
+            trigger.setAttribute('aria-expanded', 'true');
+            if (chevron) chevron.style.transform = 'rotate(180deg)';
+          }
+          function closeMega() {
+            panel.setAttribute('data-state', 'closed');
+            trigger.setAttribute('aria-expanded', 'false');
+            if (chevron) chevron.style.transform = '';
+          }
+          trigger.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (panel.getAttribute('data-state') === 'open') closeMega(); else openMega();
+          });
+          root._closeMega = closeMega;
+          panel.querySelectorAll('a').forEach(function (a) {
+            a.addEventListener('click', closeMega);
+          });
+        });
+        document.addEventListener('click', function (e) {
+          roots.forEach(function (r) { if (!r.contains(e.target) && r._closeMega) r._closeMega(); });
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') roots.forEach(function (r) { if (r._closeMega) r._closeMega(); });
+        });
+      })();
+
+      // Newsletter — real persistence (Bismillah fix 2026-09-16): previously
+      // this handler only showed a success toast and never sent the email
+      // anywhere. It now POSTs to the platform newsletter endpoint with
+      // loading/disabled states and honest error surfacing.
+      (function () {
+        var form = document.getElementById('mk-newsletter');
+        if (!form) return;
+        var btn = form.querySelector('button[type="submit"]');
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var input = form.querySelector('input[name="email"]');
+          if (!input || !input.value || !input.value.trim()) return;
+          var original = btn ? btn.innerHTML : '';
+          if (btn) { btn.disabled = true; btn.innerHTML = 'Subscribing…'; }
+          fetch('/api/newsletter', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: input.value.trim() }),
+          })
+            .then(function (res) { return res.json().catch(function () { return {}; }); })
+            .then(function (data) {
+              if (data && data.success) {
+                if (window.showToast) window.showToast(data.reactivated ? 'Welcome back — you are subscribed' : 'Thanks for subscribing — see you in the next Dispatch', 'success');
+                form.reset();
+              } else {
+                if (window.showToast) window.showToast((data && data.error) || 'Subscription failed — please try again', 'error');
+              }
+            })
+            .catch(function () {
+              if (window.showToast) window.showToast('Network error — please try again', 'error');
+            })
+            .finally(function () {
+              if (btn) { btn.disabled = false; btn.innerHTML = original; }
+            });
+        });
+      })();
+
+      // Bismillah (2026-11-15) — intelligent account rail: close the
+      // <details> dropdown when clicking outside it or pressing Escape, and
+      // close it after any menu item click so the next page opens clean.
+      (function () {
+        var root = document.querySelector('[data-mk-account]');
+        if (!root) return;
+        var details = root.querySelector('details');
+        if (!details) return;
+        document.addEventListener('click', function (e) {
+          if (details.open && !root.contains(e.target)) details.removeAttribute('open');
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && details.open) details.removeAttribute('open');
+        });
+        details.addEventListener('click', function (e) {
+          var t = e.target;
+          if (t && (t.closest('a') || t.closest('button'))) {
+            // Let the navigation/logout proceed; just tidy the menu state.
+            setTimeout(function () { try { details.removeAttribute('open'); } catch (err) {} }, 120);
+          }
+        });
+      })();
+
+      // Reveal on scroll
+      (function () {
+        var els = document.querySelectorAll('.reveal');
+        // Bismillah — FIX: CSS reveals via `.reveal.in-view`; the observer
+        // previously added `.is-visible`, which matched nothing, so every
+        // .reveal element (the entire homepage) stayed at opacity: 0.
+        if (!els.length) return;
+        if (!('IntersectionObserver' in window)) {
+          els.forEach(function (el) { el.classList.add('in-view'); });
+          return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+        els.forEach(function (el) { io.observe(el); });
+      })();
+    </script>  <!-- Bismillah — marketing multilingual --> <script src="/native-bridge.js?v=nova1" defer></script> <script src="/scripts/bs-i18n.js?v=20260916a" defer></script> <script src="/scripts/bs-selectors.js?v=20260916a" defer></script> <script src="/scripts/bs-combobox.js?v=20260916a" defer></script> <script src="/scripts/bs-imgopt.js?v=20260916a" defer></script> <!-- Bismillah (round-22-b) — silent background location detection --> <!-- Bismillah (Round 32 PWA) — service worker: offline shell + realtime
+         update flow. On a new SW the user gets a Nova toast with a Refresh
+         action instead of a silent stale app. --> <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').then(function (reg) {
+            reg.addEventListener('updatefound', function () {
+              var nw = reg.installing;
+              if (!nw) return;
+              nw.addEventListener('statechange', function () {
+                if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                  window.showToast && window.showToast('A new version is ready.', 'info', { duration: 8000 });
+                  window.__nvSwWaiting = reg.waiting;
+                  document.documentElement.setAttribute('data-sw-update', '1');
+                }
+              });
+            });
+          }).catch(function () {});
+          var reloaded = false;
+          navigator.serviceWorker.addEventListener('controllerchange', function () {
+            if (reloaded) return;
+            reloaded = true;
+            if (sessionStorage.getItem('nv-sw-refresh') !== '1') {
+              sessionStorage.setItem('nv-sw-refresh', '1');
+              location.reload();
+            }
+          });
+        });
+      }
+    </script> <script>
+  (function () {
+    try {
+      if (/(?:^|;\s*)bs_geo_check=/.test(document.cookie)) return;
+      var tz = '';
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      fetch('/api/geo/detect?tz=' + encodeURIComponent(tz), { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          // 30-day re-detection guard — written after a COMPLETED attempt
+          // (success or honest default), so transport failures retry on
+          // the next pageview instead of blackholing for a month.
+          document.cookie = 'bs_geo_check=1; path=/; max-age=2592000; samesite=lax';
+          if (!j) return;
+          try {
+            document.dispatchEvent(new CustomEvent('bs-geo-detected', { detail: j }));
+          } catch (e) { /* announcement is best-effort */ }
+        })
+        .catch(function () { /* silent — no UI, no prompt, no logging */ });
+    } catch (e) { /* silent */ }
+  })();
+</script> <script is:inline>(function(){
+  if (window.__bsObs) return; window.__bsObs = true;
+  function send(payload){
+    try {
+      var p = payload || {};
+      p.kind = p.kind || 'client';
+      p.path = location.pathname + location.search;
+      p.referrer = document.referrer || '';
+      p.userAgent = navigator.userAgent;
+      var body = JSON.stringify(p);
+      if (body.length > 16000) return;
+      if (navigator.sendBeacon) { navigator.sendBeacon('/api/obs/client', new Blob([body], { type: 'application/json' })); }
+      else { fetch('/api/obs/client', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).catch(function(){}); }
+    } catch (e) { /* silent */ }
+  }
+  window.addEventListener('error', function(ev){
+    if (!ev) return;
+    send({ kind: 'client', message: String(ev.message || 'script error'), stack: ev.error && ev.error.stack ? String(ev.error.stack).slice(0, 6000) : (ev.filename ? ev.filename + ':' + ev.lineno + ':' + ev.colno : ''), extra: { source: 'window.onerror' } });
+  }, true);
+  window.addEventListener('unhandledrejection', function(ev){
+    var r = ev && ev.reason;
+    send({ kind: 'unhandled-rejection', message: String((r && (r.message || r)) || 'unhandled rejection').slice(0, 500), stack: r && r.stack ? String(r.stack).slice(0, 6000) : '', extra: { source: 'unhandledrejection' } });
+  });
+  var origError = console.error;
+  console.error = function(){
+    try {
+      var args = Array.prototype.slice.call(arguments);
+      var first = args[0];
+      var msg = first instanceof Error ? (first.message || String(first)) : String(first);
+      send({ kind: 'console', message: ('console.error: ' + msg).slice(0, 500), stack: first instanceof Error && first.stack ? String(first.stack).slice(0, 6000) : '', extra: { source: 'console.error', args: args.length } });
+    } catch (e) { /* silent */ }
+    try { return origError.apply(console, arguments); } catch (e) { /* silent */ }
+  };
+})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72c4fabdfe6f1c6',t:'MTc5ODc1MTg0OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72c4fabdfe6f1c6',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>

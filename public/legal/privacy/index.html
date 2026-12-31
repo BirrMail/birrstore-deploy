@@ -1,0 +1,553 @@
+<!DOCTYPE html><html lang="en" data-theme="light"> <!-- Bismillah (dev-styles defect fix, 2026-10-03): the js-enabled script MUST
+       live INSIDE <head>. A node between <html> and <head> makes the Astro
+       compiler emit maybeRenderHead() WITHOUT the in-tree $$renderHead() call
+       (containsHead is still propagated to every importer page), so the
+       collected global.css + component styles were NEVER injected — every
+       MarketingLayout page rendered unstyled in dev (prod unaffected: the
+       build pipeline emits extracted CSS <link> on a different path).
+       Probe: compile clean vs script-between-html-and-head (see worklog). --> <head><script>document.documentElement.classList.add('js-enabled');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="generator" content="Astro v5.18.2"><title>Privacy Policy — Storelink</title><meta name="description" content="How Storelink collects, uses, and protects personal data across the platform and hosted storefronts."><meta name="theme-color" content="#05B34D"><!-- Bismillah (Round 32 PWA) — installable app layer --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Storelink"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><link rel="canonical" href="https://birrstore.hostless.app/legal/privacy"><link rel="alternate" type="application/rss+xml" title="Store Journal RSS" href="https://birrstore.hostless.app/api/blog/platform-rss.xml"><link rel="sitemap" type="application/xml" href="https://birrstore.hostless.app/sitemap-index.xml"><meta property="og:title" content="Privacy Policy — Storelink"><meta property="og:description" content="How Storelink collects, uses, and protects personal data across the platform and hosted storefronts."><meta property="og:type" content="website"><meta property="og:url" content="https://birrstore.hostless.app/legal/privacy"><meta property="og:site_name" content="Storelink"><meta property="og:image" content="https://birrstore.hostless.app/brand/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Privacy Policy — Storelink"><meta name="twitter:description" content="How Storelink collects, uses, and protects personal data across the platform and hosted storefronts."><meta name="twitter:image" content="https://birrstore.hostless.app/brand/og-default.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://birrstore.hostless.app/#organization","name":"Storelink by BirrCommerce","url":"https://birrstore.hostless.app/","logo":"https://birrstore.hostless.app/brand/og-default.png"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://birrstore.hostless.app/#website","name":"Storelink","url":"https://birrstore.hostless.app/","publisher":{"@id":"https://birrstore.hostless.app/#organization"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Storelink by BirrCommerce","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://birrstore.hostless.app/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free plan available"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://birrstore.hostless.app/"},{"@type":"ListItem","position":2,"name":"Legal","item":"https://birrstore.hostless.app/legal"},{"@type":"ListItem","position":3,"name":"Privacy","item":"https://birrstore.hostless.app/legal/privacy"}]}</script><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('bs-theme');
+          if (!t) t = 'light';
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><!-- Bismillah (Round 32 Nova) — Sora display + Outfit body (was Inter) --><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/_astro/index.iBE1Bh_4.css">
+<link rel="stylesheet" href="/_astro/_slug_.m0gRCkHF.css"><script type="module" src="/_astro/page.sJrt8mpm.js"></script></head> <body class="antialiased"> <!-- Bismillah (Task 30-CHROME) — keyboard skip link: hidden until focused,
+         first tabbable element on every marketing page. --> <a href="#mk-main" class="mk-skip-link">Skip to content</a> <header id="mk-header" class="fixed top-0 left-0 right-0 z-40 safe-top"> <!-- Bismillah (Task 30-CHROME) — mk-header-bar: the bar that compacts
+             (h-16 → 56px) once the page scrolls, an enterprise sticky
+             behavior; the brand block and right rail rules below are
+             UNCHANGED so the 360px fit constraints still hold. --> <div class="mk-header-bar mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-2 px-4 transition-[height] duration-300 sm:px-6 lg:px-8"> <!-- Brand wordmark with green gradient.
+               Bismillah (owner directive, Android fit): brand block is the ONLY
+               shrinkable element (min-w-0 + truncate); the right rail never
+               shrinks, so the menu trigger can NEVER be pushed off-screen —
+               at any viewport width or Android font scale. --> <a href="/" class="group flex min-w-0 items-center gap-2 tap sm:gap-2.5" aria-label="Storelink home"> <img src="/brand/nova-mark.svg" alt="Storelink logo" width="36" height="36" class="h-8 w-8 shrink-0 rounded-[10px] shadow-sm transition-transform duration-300 group-hover:scale-105 sm:h-9 sm:w-9 sm:rounded-[11px]"> <span class="flex min-w-0 flex-col items-start leading-none"> <span class="font-display text-[15px] font-bold tracking-tight sm:text-[17px]"> <span class="text-brand-gradient">Storelink</span> </span> <!-- Bismillah (owner directive) — the byline shows on mobile too:
+                   6.5px uppercase with tight tracking on Android; truncates
+                   before anything in the action rail is ever squeezed out.
+                   Full brand: Storelink by BirrCommerce. --> <span class="mt-0.5 block max-w-[110px] truncate text-[6.5px] font-semibold uppercase tracking-[0.06em] text-[var(--text-faint)] sm:max-w-none sm:text-[9px] sm:tracking-[0.18em]">by BirrCommerce</span> </span> </a> <!-- Desktop nav --> <nav class="hidden items-center gap-1 md:flex" aria-label="Primary"> <!-- Bismillah (2026-09-24, owner directive) — FEATURES MEGA MENU:
+                 every feature domain reachable from one hover/click.
+                 Bismillah (Task 30-CHROME) — enterprise rebuild of the panel:
+                 a titled header row with an honest domain count, two described
+                 categories (Run / Grow) grouping the SAME 13 links, icon
+                 chips that fill with the brand gradient on hover, and an
+                 enriched side rail. Nothing removed, only elevated. --> <div class="relative" data-mega-root> <button type="button" data-mega-trigger data-mega-panel-id="mk-features-panel" aria-expanded="false" aria-controls="mk-features-panel" aria-haspopup="true" class="mk-nav-link link-underline inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-[var(--text-muted)] transition-smooth hover:text-[var(--text)]">
+Features
+<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300" data-mega-chevron aria-hidden="true"> <path d="m6 9 6 6 6-6"></path> </svg> </button> <div id="mk-features-panel" data-mega-panel data-state="closed" class="z-50 pt-3"> <div class="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xl"> <div class="grid gap-0 md:grid-cols-[1.75fr_1fr]"> <!-- Domain groups --> <div class="min-w-0 p-5 sm:p-6"> <div class="flex items-start justify-between gap-3"> <div class="min-w-0"> <p class="mk-mega-kicker">Platform</p> <p class="mk-mega-title">Everything a modern store needs</p> </div> <span class="mk-mega-count shrink-0">13 domains</span> </div> <div class="mt-5 grid gap-x-6 gap-y-4 sm:grid-cols-2"> <div class="min-w-0"> <p class="mk-mega-group">Run the store</p> <p class="mk-mega-group-desc">Sell, operate and stay in control day to day</p> <div class="mt-2 flex flex-col"> <a href="/features#f-store" class="mk-mega-item"> <span class="mk-mega-ico" aria-hidden="true"> <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> </span> <span class="min-w-0"> <span class="mk-mega-label">Store Management</span> <span class="mk-mega-desc">Your business, one dashboard</span> </span> </a><a href="/features#f-themes" class="mk-mega-item"> <span class="mk-mega-ico" aria-hidden="true"> <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg> </span> <span class="min-w-0"> <span class="mk-mega-label">Storefront &amp; Themes</span> <span class="mk-mega-desc">73 premium, distinct themes</span> </span> </a><a href="/features#f-payments" class="mk-mega-item"> <span class="mk-mega-ico" aria-hidden="true"> <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg> </span> <span class="min-w-0"> <span class="mk-mega-label">Payments &amp; Checkout</span> <span class="mk-mega-desc">BirrPay inline + gateways</span> </span> </a><a href="/features/project-management" class="mk-mega-item"> <span class="mk-mega-ico" aria-hidden="true"> <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg> </span> <span class="min-w-0"> <span class="mk-mega-label">Project Management</span> <span class="mk-mega-desc">PM suite + agent board</span> </span> </a><a href="/features/google-business-profile" class="mk-mega-item"> <span class="mk-mega-ico" aria-hidden="true"> <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> </span> <span class="min-w-0"> <span class="mk-mega-label">Google Business Profile</span> <span class="mk-mega-desc">Bi-directional GMB sync</span> </span> </a><a href="/features#f-analytics" class="mk-mega-item"> <span class="mk-mega-ico" aria-hidden="true"> <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg> </span> <span class="min-w-0"> <span class="mk-mega-label">Analytics &amp; Insights</span> <span class="mk-mega-desc">Revenue, funnels, cohorts</span> </span> </a><a href="/features#f-platform" class="mk-mega-item"> <span class="mk-mega-ico" aria-hidden="true"> <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2Z"/><circle cx="12" cy="12" r="3"/></svg> </span> <span class="min-w-0"> <span class="mk-mega-label">Platform &amp; Account</span> <span class="mk-mega-desc">Billing, domains, security</span> </span> </a> </div> </div><div class="min-w-0"> <p class="mk-mega-group">Grow &amp; automate</p> <p class="mk-mega-group-desc">AI, campaigns, social and relationships</p> <div class="mt-2 flex flex-col"> <a href="/features#f-ai" class="mk-mega-item"> <span class="mk-mega-ico" aria-hidden="true"> <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .962 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.962 0z"/></svg> </span> <span class="min-w-0"> <span class="mk-mega-label">AI Assistant &amp; Agents</span> <span class="mk-mega-desc">Kiraai-powered copilots</span> </span> </a><a href="/features#f-content" class="mk-mega-item"> <span class="mk-mega-ico" aria-hidden="true"> <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg> </span> <span class="min-w-0"> <span class="mk-mega-label">Content Studio</span> <span class="mk-mega-desc">Campaigns, calendar, ideas</span> </span> </a><a href="/features#f-social" class="mk-mega-item"> <span class="mk-mega-ico" aria-hidden="true"> <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> </span> <span class="min-w-0"> <span class="mk-mega-label">Social Media Suite</span> <span class="mk-mega-desc">Compose, schedule, autopilot</span> </span> </a><a href="/features#f-email" class="mk-mega-item"> <span class="mk-mega-ico" aria-hidden="true"> <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg> </span> <span class="min-w-0"> <span class="mk-mega-label">Email Marketing</span> <span class="mk-mega-desc">Campaigns &amp; automations</span> </span> </a><a href="/features#f-crm" class="mk-mega-item"> <span class="mk-mega-ico" aria-hidden="true"> <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> </span> <span class="min-w-0"> <span class="mk-mega-label">CRM &amp; Relationships</span> <span class="mk-mega-desc">Contacts, deals, loyalty</span> </span> </a><a href="/features#f-experience" class="mk-mega-item"> <span class="mk-mega-ico" aria-hidden="true"> <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg> </span> <span class="min-w-0"> <span class="mk-mega-label">Customer Experience</span> <span class="mk-mega-desc">Wishlist, reviews, support</span> </span> </a> </div> </div> </div> <a href="/features" class="mk-mega-all">
+See all features
+<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg> </a> </div> <!-- Side rail — Bismillah (Task 30-CHROME): same honest
+                         facts, richer composition (fact ticks + divider). --> <div class="hidden min-w-0 flex-col justify-between p-5 sm:p-6 md:flex" style="background: var(--brand-gradient);"> <div> <p class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-white"> <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> 0% platform fees
+</p> <p class="mt-3 text-base font-bold leading-snug text-white">One dashboard. Every sale channel.</p> <p class="mt-1.5 text-xs leading-relaxed text-white/90">Storefront, POS, markets, email, social, CRM and AI — all included from day one.</p> <ul class="mk-mega-rail-list" aria-hidden="true"> <li><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 73 premium themes</li> <li><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> BirrPay inline checkout</li> <li><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Kiraai AI copilots</li> </ul> </div> <a href="/signup" class="mt-4 inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-xs font-bold text-[var(--brand-1)] shadow-md transition-transform press-scale">
+Launch
+<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg> </a> </div> </div> </div> </div> </div> <a href="/pricing" data-nav-link class="mk-nav-link link-underline rounded-md px-3 py-2 text-sm font-medium text-[var(--text-muted)] transition-smooth hover:text-[var(--text)]"> Pricing </a><a href="/blog" data-nav-link class="mk-nav-link link-underline rounded-md px-3 py-2 text-sm font-medium text-[var(--text-muted)] transition-smooth hover:text-[var(--text)]"> Journal </a><a href="/docs" data-nav-link class="mk-nav-link link-underline rounded-md px-3 py-2 text-sm font-medium text-[var(--text-muted)] transition-smooth hover:text-[var(--text)]"> Docs </a><a href="/about" data-nav-link class="mk-nav-link link-underline rounded-md px-3 py-2 text-sm font-medium text-[var(--text-muted)] transition-smooth hover:text-[var(--text)]"> About </a> <!-- Bismillah (2026-09-23) — Beta mega menu (owner directive): richer
+                 public navigation with a full beta-launch dropdown panel.
+                 Task 30-CHROME: status chips, icon-accented link columns. --> <div class="relative" data-mega-root> <button id="mk-mega-trigger" type="button" data-mega-trigger data-mega-panel-id="mk-mega-panel" aria-expanded="false" aria-controls="mk-mega-panel" aria-haspopup="true" class="mk-nav-link link-underline inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-[var(--text-muted)] transition-smooth hover:text-[var(--text)]">
+Beta
+<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300" data-mega-chevron aria-hidden="true"> <path d="m6 9 6 6 6-6"></path> </svg> </button> <div id="mk-mega-panel" data-mega-panel data-state="closed" class="z-50 pt-3"> <div class="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xl"> <div class="grid gap-0 sm:grid-cols-[1.15fr_1fr]"> <!-- Beta pitch --> <div class="min-w-0 p-5" style="background: var(--brand-gradient);"> <div class="flex flex-wrap items-center gap-1.5"> <p class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-white"> <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> Beta launch
+</p> <p class="inline-flex items-center rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-white">Rolling onboarding</p> </div> <p class="mt-3 text-lg font-bold leading-snug tracking-tight text-white">Founding merchant pricing</p> <p class="mt-1.5 text-xs leading-relaxed text-white/90"> EUR 1.00 every 6 months on the unlimited plan — locked forever for waitlist merchants.
+</p> <a href="/waitlist" class="mt-4 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-bold text-[var(--brand-1)] shadow-md transition-transform press-scale">
+Reserve your spot
+<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg> </a> </div> <!-- Link columns --> <div class="grid min-w-0 grid-cols-2 gap-4 p-5"> <div class="min-w-0"> <p class="mk-mega-group">Product</p> <ul class="mt-2.5 space-y-1 text-sm"> <li><a href="/features" class="mk-beta-link"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg> Features</a></li> <li><a href="/pricing" class="mk-beta-link"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg> Pricing</a></li> <li><a href="/compare" class="mk-beta-link"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg> Compare</a></li> <li><a href="/signup" class="mk-beta-link"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg> Launch</a></li> </ul> </div> <div class="min-w-0"> <p class="mk-mega-group">Beta</p> <ul class="mt-2.5 space-y-1 text-sm"> <li><a href="/waitlist" class="mk-beta-link"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Join the waitlist</a></li> <li><a href="/waitlist#how-it-works" class="mk-beta-link"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg> How approval works</a></li> <li><a href="/waitlist#join" class="mk-beta-link"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> Beta FAQ</a></li> <li><a href="/contact" class="mk-beta-link"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Talk to us</a></li> </ul> </div> </div> </div> </div> </div> </div> </nav> <!-- Right rail — Bismillah (owner directive): everything must fit on
+               a 360px Android screen WITHOUT the menu trigger sliding off-screen.
+               Every rail item is shrink-0; spacing between toggle / Launch / menu
+               is a comfortable gap-2 below sm and gap-3 from sm up. Bismillah
+               (owner directive 2026-10-02): the language switcher is ICON-ONLY
+               at every breakpoint — the runtime-mounted globe trigger
+               (bs-selectors.js) renders no abbreviation text, dropdown keeps
+               the full labeled list. One mount for all viewports. --> <div class="flex shrink-0 items-center gap-2 sm:gap-3"> <button id="theme-toggle" type="button" class="inline-flex items-center justify-center rounded-full p-2 transition-colors hover:bg-black/5 dark:hover:bg-white/10 inline-flex shrink-0" aria-label="Toggle dark mode" data-toggle> <svg class="theme-icon-sun hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path> </svg> <svg class="theme-icon-moon hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path> </svg> </button> <script type="module">function c(t){const e=document.documentElement;e.classList.add("theme-transition"),e.setAttribute("data-theme",t),setTimeout(()=>e.classList.remove("theme-transition"),250);const o=document.querySelector(".theme-icon-sun"),n=document.querySelector(".theme-icon-moon");o&&n&&(o.classList.toggle("hidden",t==="light"),n.classList.toggle("hidden",t==="dark"))}function d(){const t=document.getElementById("theme-toggle");if(!t)return;const e=document.documentElement.getAttribute("data-theme")||"light";c(e),t.addEventListener("click",()=>{const n=(document.documentElement.getAttribute("data-theme")||"light")==="dark"?"light":"dark";localStorage.setItem("bs-theme",n),c(n)})}document.readyState!=="loading"?d():document.addEventListener("DOMContentLoaded",d);</script> <div data-bs-lang-selector class="shrink-0" data-no-translate></div>  <a href="/login" class="mk-signin hidden shrink-0 rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-muted)] transition-smooth hover:text-[var(--text)] sm:inline-flex">
+Sign in
+</a>  <a href="/signup" class="btn-brand group relative inline-flex shrink-0 items-center gap-1 overflow-hidden whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[13px] font-semibold sm:rounded-lg sm:px-4 sm:py-2 sm:text-sm btn-press"> <span class="relative z-10">Launch</span> <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="relative z-10 hidden transition-transform duration-300 group-hover:translate-x-0.5 sm:block" aria-hidden="true"> <path d="M5 12h14M12 5l7 7-7 7"></path> </svg> </a>  <!-- Mobile menu trigger --> <button id="mk-menu-trigger" type="button" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--text)] transition-smooth hover:bg-[var(--surface-2)] md:hidden" aria-label="Open menu" aria-expanded="false"> <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"> <path d="M3 6h18M3 12h18M3 18h18"></path> </svg> </button> </div> </div> <!-- Hairline gradient --> <div class="absolute inset-x-0 bottom-0 h-px gradient-line opacity-0 transition-opacity duration-300" data-header-border></div> </header> <!-- Bismillah (owner directive) — Android header fit: the right rail
+         (toggle + signup + menu) can never push the menu trigger off the
+         viewport edge. is:global for the runtime-mounted theme toggle. -->  <!-- Mobile full-screen overlay menu — premium mosaic --> <div id="mk-menu-overlay" class="fixed inset-0 z-50 md:hidden" data-state="closed" aria-hidden="true"> <div class="absolute inset-0 bg-[var(--bg)] backdrop-blur-xl" data-menu-bg></div> <div class="relative flex h-full flex-col overflow-y-auto px-6 pt-6 pb-10" data-menu-scroll> <div class="flex items-center justify-between"> <div class="flex items-center gap-2.5"> <img src="/brand/nova-mark.svg" alt="Storelink logo" width="32" height="32" class="h-8 w-8 rounded-[10px] shadow-sm"> <span class="font-display text-base font-bold tracking-tight">Menu</span> </div> <button id="mk-menu-close" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] shadow-sm transition-smooth hover:bg-[var(--surface-2)]" aria-label="Close menu"> <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M18 6 6 18M6 6l12 12"></path> </svg> </button> </div> <nav class="mt-8 flex shrink-0 flex-col gap-1"> <!-- Bismillah (2026-09-25, owner directive) — mobile FEATURES MEGA FIRST:
+               the features mega menu is the FIRST item of the mobile sidebar,
+               directly before the pricing item — never tucked after the beta
+               teaser card. The item expands inline to the full domain grid. --> <div class="card-clean-flat overflow-hidden"> <button id="mfeat-trigger" type="button" aria-expanded="false" aria-controls="mfeat-panel" class="flex w-full items-center gap-3 p-4 text-left"> <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style="background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary);"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .962 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.962 0z"/></svg> </span> <span class="min-w-0 flex-1"> <span class="block text-sm font-semibold">Features</span> <span class="block text-[11px] text-[var(--text-muted)]">Everything included — tap to explore</span> </span> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--text-muted)] transition-transform duration-300" id="mfeat-chevron" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg> </button> <div id="mfeat-panel" data-state="closed" class="border-t border-[var(--border-subtle)]" style="display: none;"> <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 p-2"> <a href="/features#f-store" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> <span class="min-w-0 truncate">Store Management</span> </a><a href="/features#f-themes" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg> <span class="min-w-0 truncate">Storefront &amp; Themes</span> </a><a href="/features#f-payments" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg> <span class="min-w-0 truncate">Payments &amp; Checkout</span> </a><a href="/features/project-management" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg> <span class="min-w-0 truncate">Project Management</span> </a><a href="/features/google-business-profile" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> <span class="min-w-0 truncate">Google Business Profile</span> </a><a href="/features#f-analytics" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg> <span class="min-w-0 truncate">Analytics &amp; Insights</span> </a><a href="/features#f-platform" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2Z"/><circle cx="12" cy="12" r="3"/></svg> <span class="min-w-0 truncate">Platform &amp; Account</span> </a><a href="/features#f-ai" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .962 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.962 0z"/></svg> <span class="min-w-0 truncate">AI Assistant &amp; Agents</span> </a><a href="/features#f-content" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg> <span class="min-w-0 truncate">Content Studio</span> </a><a href="/features#f-social" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> <span class="min-w-0 truncate">Social Media Suite</span> </a><a href="/features#f-email" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg> <span class="min-w-0 truncate">Email Marketing</span> </a><a href="/features#f-crm" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> <span class="min-w-0 truncate">CRM &amp; Relationships</span> </a><a href="/features#f-experience" data-menu-link class="flex items-center gap-2 rounded-full px-2 py-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--primary)]" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg> <span class="min-w-0 truncate">Customer Experience</span> </a> <a href="/features" data-menu-link class="col-span-2 mt-1 flex items-center justify-center gap-1 rounded-lg px-2 py-2 text-[12px] font-bold text-[var(--primary)]" style="background: color-mix(in srgb, var(--primary) 8%, transparent);">
+See all features
+<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg> </a> </div> </div> </div> <!-- Pricing sits directly AFTER the features mega (owner order), and the
+               navLinks below exclude Pricing on mobile so it never duplicates. --> <a href="/pricing" class="card-clean-flat hover-lift mt-3 flex items-center gap-3 p-4"> <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style="background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent);"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg> </span> <span class="min-w-0 flex-1"> <span class="block text-sm font-semibold">Pricing</span> <span class="block text-[11px] text-[var(--text-muted)]">Flat &amp; fair</span> </span> </a> <a href="/blog" class="group flex items-baseline justify-between border-b border-[var(--border-subtle)] py-4" data-menu-link style="transition-delay:0ms"> <span class="font-display text-[34px] font-bold leading-none tracking-tight text-[var(--text)] transition-smooth group-hover:text-brand-gradient sm:text-[40px]"> Journal </span> <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" class="text-[var(--text-faint)] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[var(--primary)]" aria-hidden="true"> <path d="M7 17 17 7M7 7h10v10"></path> </svg> </a><a href="/docs" class="group flex items-baseline justify-between border-b border-[var(--border-subtle)] py-4" data-menu-link style="transition-delay:40ms"> <span class="font-display text-[34px] font-bold leading-none tracking-tight text-[var(--text)] transition-smooth group-hover:text-brand-gradient sm:text-[40px]"> Docs </span> <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" class="text-[var(--text-faint)] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[var(--primary)]" aria-hidden="true"> <path d="M7 17 17 7M7 7h10v10"></path> </svg> </a><a href="/about" class="group flex items-baseline justify-between border-b border-[var(--border-subtle)] py-4" data-menu-link style="transition-delay:80ms"> <span class="font-display text-[34px] font-bold leading-none tracking-tight text-[var(--text)] transition-smooth group-hover:text-brand-gradient sm:text-[40px]"> About </span> <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" class="text-[var(--text-faint)] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[var(--primary)]" aria-hidden="true"> <path d="M7 17 17 7M7 7h10v10"></path> </svg> </a> </nav> <!-- Bismillah (2026-09-23) — Beta launch banner in the mobile menu
+             (owner directive: richer public sidebar with beta mega menu).
+             Sits AFTER the features mega + pricing (2026-09-25 re-order). --> <a href="/waitlist" class="relative mt-6 block shrink-0 overflow-hidden rounded-2xl p-5 press-scale" style="background: var(--brand-gradient);" data-menu-beta-card> <p class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-white"> <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> Beta launch · Rolling onboarding
+</p> <p class="mt-2.5 text-lg font-bold leading-snug tracking-tight text-white">Founding merchant pricing — EUR 1.00 / 6 mo</p> <p class="mt-1 text-xs text-white/90">Locked forever for waitlist merchants. Reserve your spot.</p> <span class="mt-3.5 inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-bold text-[var(--brand-1)] shadow-md">
+Join the waitlist
+<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg> </span> </a> <script>
+          // Bismillah — mobile features mega accordion.
+          (function () {
+            var t = document.getElementById('mfeat-trigger');
+            var pn = document.getElementById('mfeat-panel');
+            var ch = document.getElementById('mfeat-chevron');
+            if (!t || !pn) return;
+            t.addEventListener('click', function () {
+              var open = pn.style.display !== 'none';
+              pn.style.display = open ? 'none' : 'block';
+              t.setAttribute('aria-expanded', String(!open));
+              if (ch) ch.style.transform = open ? '' : 'rotate(180deg)';
+            });
+          })();
+        </script> <!-- Secondary quick links --> <div class="mt-4 grid shrink-0 grid-cols-4 gap-2 border-t border-[var(--border-subtle)] pt-4"> <a href="/compare" class="rounded-full px-2 py-2.5 text-center text-xs font-medium text-[var(--text-muted)] transition-smooth hover:bg-[var(--surface-2)] hover:text-[var(--text)]" data-menu-link>Compare</a> <a href="/faq" class="rounded-full px-2 py-2.5 text-center text-xs font-medium text-[var(--text-muted)] transition-smooth hover:bg-[var(--surface-2)] hover:text-[var(--text)]" data-menu-link>FAQ</a> <a href="/contact" class="rounded-full px-2 py-2.5 text-center text-xs font-medium text-[var(--text-muted)] transition-smooth hover:bg-[var(--surface-2)] hover:text-[var(--text)]" data-menu-link>Contact</a> <a href="/docs" class="rounded-full px-2 py-2.5 text-center text-xs font-medium text-[var(--text-muted)] transition-smooth hover:bg-[var(--surface-2)] hover:text-[var(--text)]" data-menu-link>Docs</a> </div> <div class="mt-auto shrink-0 space-y-3 pt-4"> <!-- Bismillah — mobile overlay mirrors the intelligent rail: a
+               logged-in visitor lands on their dashboard, guests see Launch. -->  <a href="/signup" class="btn-brand flex items-center justify-center gap-2 rounded-xl px-5 py-4 text-base font-semibold btn-press">
+Launch
+<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg> </a> <div class="flex items-center justify-between text-sm text-[var(--text-muted)]"> <a href="/login" class="link-underline">Sign in</a> <button id="theme-toggle" type="button" class="inline-flex items-center justify-center rounded-full p-2 transition-colors hover:bg-black/5 dark:hover:bg-white/10 " aria-label="Toggle dark mode" data-toggle> <svg class="theme-icon-sun hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path> </svg> <svg class="theme-icon-moon hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path> </svg> </button>  </div>  </div> </div> </div> <main id="mk-main" class="pt-16">  <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8"> <header class="border-b border-[var(--border)] pb-8"> <p class="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">Legal</p> <h1 class="mt-2 text-3xl font-bold tracking-tight text-[var(--text)] sm:text-4xl">Privacy Policy</h1> <p class="mt-3 text-sm text-[var(--text-muted)]">Last updated: 5 September 2026</p> </header> <p class="mt-8 text-base leading-relaxed text-[var(--text)]">Storelink exists to help merchants trade honestly and transparently — and that extends to how we handle data. This policy describes what we collect, why, and the choices available to you.</p> <section class="mt-10"> <h2 class="text-xl font-semibold tracking-tight text-[var(--text)]">1. Scope of this policy</h2> <p class="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">This Privacy Policy explains how Storelink collects, uses, stores, and shares personal data when you visit birrstore.pages.dev, create a merchant account, shop at a storefront hosted on the platform, or contact support.</p><p class="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">Storelink is the data controller for platform data (merchant accounts, billing, platform analytics). For shopper data collected at an individual store, the merchant operating that store is the controller and Storelink processes that data on the merchant’s instructions.</p>  </section><section class="mt-10"> <h2 class="text-xl font-semibold tracking-tight text-[var(--text)]">2. Data we collect</h2> <p class="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">We collect only what the Service needs to function:</p> <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--text-muted)]"> <li>Account data: name, email address, password (stored only as a salted hash), store name and slug, and store settings you configure;</li><li>Billing data: subscription plan and invoice history; card details are held by the payment provider, never by Storelink;</li><li>Shop order data (processed for merchants): customer name, email, phone, shipping address, order contents, and payment reference — required to create and fulfil orders;</li><li>Platform analytics events: page views, product views, cart and checkout events, and coarse referrer classification (direct, search, social, whatsapp), stored against an anonymous visitor id — no cross-site advertising profiles;</li><li>Support communications you send us, and server logs (IP address, user agent, timestamps) kept for security and abuse prevention.</li> </ul> </section><section class="mt-10"> <h2 class="text-xl font-semibold tracking-tight text-[var(--text)]">3. How we use data</h2> <p class="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">We use personal data to provide and secure the Service: authenticating users, creating and processing orders and invoices, sending transactional email (order confirmations, password resets), computing dashboard analytics for merchants, detecting fraud and abuse, and responding to support requests.</p><p class="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">We do not sell personal data, and we do not use shopper data for third-party advertising.</p>  </section><section class="mt-10"> <h2 class="text-xl font-semibold tracking-tight text-[var(--text)]">4. Cookies and similar technologies</h2> <p class="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">The Service uses a small set of strictly necessary cookies: a signed httpOnly session cookie for merchants and store customers, and a first-party analytics visitor identifier. A signed cookie also holds the store customer session where a customer signs in to a storefront.</p><p class="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">We do not load third-party advertising or cross-site tracking scripts on storefronts. Details are in our Cookies notice.</p>  </section><section class="mt-10"> <h2 class="text-xl font-semibold tracking-tight text-[var(--text)]">5. Sharing and processors</h2> <p class="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">We share data only with processors needed to run the Service: the Lightbase database service (data storage), the managed cloud hosting provider for the Service (hosting and delivery), Cloudinary (image hosting where a merchant uploads media), payment providers for transactions you initiate, and the email delivery service for transactional and merchant-configured email.</p><p class="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">We may disclose data where required by law or to protect the rights, property, or safety of the platform, its users, or the public.</p>  </section><section class="mt-10"> <h2 class="text-xl font-semibold tracking-tight text-[var(--text)]">6. Security</h2> <p class="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">Sessions use signed, httpOnly, secure cookies; passwords are hashed; all platform API keys are held server-side and are never exposed to the browser; every dashboard mutation is scoped to the authenticated tenant. We apply security headers and rate limiting on sensitive endpoints, and log sensitive administrative actions to an internal audit trail.</p><p class="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">No method of transmission or storage is perfectly secure; we combine these controls with least-privilege access and prompt incident response.</p>  </section><section class="mt-10"> <h2 class="text-xl font-semibold tracking-tight text-[var(--text)]">7. Retention</h2> <p class="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">Account and billing records are retained while your account is active and as long as required for tax and audit purposes. Order records are retained per the operating merchant’s instruction and legal obligations. Analytics events are retained in raw form for 12 months, after which only aggregates are kept.</p>  </section><section class="mt-10"> <h2 class="text-xl font-semibold tracking-tight text-[var(--text)]">8. Your rights</h2> <p class="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">Subject to your local law, you may request access to your personal data, correction of inaccurate data, deletion where no overriding legal obligation applies, and export of data you provided. Merchants can export catalog and customer data from the dashboard; shoppers should contact the store they purchased from, or us where the store cannot help.</p><p class="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">Requests can be sent through the contact page; we respond within 30 days.</p>  </section><section class="mt-10"> <h2 class="text-xl font-semibold tracking-tight text-[var(--text)]">9. Children</h2> <p class="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">The Service is not directed at children under 13, and we do not knowingly collect their personal data.</p>  </section><section class="mt-10"> <h2 class="text-xl font-semibold tracking-tight text-[var(--text)]">10. Changes to this policy</h2> <p class="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">We update this policy as the Service evolves; the current version with its last-updated date is always published at this page. Material changes are announced in the merchant dashboard.</p>  </section> <div class="mt-12 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6"> <p class="text-sm leading-relaxed text-[var(--text)]">Privacy questions or data requests? Reach us any time.</p> <p class="mt-2 text-sm"> <a href="/contact" class="font-medium text-[var(--primary)] hover:underline">Contact the Store team</a> </p> </div> <nav class="mt-12 flex flex-wrap gap-4 border-t border-[var(--border)] pt-6 text-sm"> <a href="/legal/terms" class="text-[var(--text-muted)] hover:text-[var(--text)]">Terms</a> <a href="/legal/privacy" class="text-[var(--text-muted)] hover:text-[var(--text)]">Privacy</a> <a href="/legal/cookies" class="text-[var(--text-muted)] hover:text-[var(--text)]">Cookies</a> <a href="/legal/sla" class="text-[var(--text-muted)] hover:text-[var(--text)]">SLA</a> <a href="/legal/refund-policy" class="text-[var(--text-muted)] hover:text-[var(--text)]">Refund Policy</a> </nav> </div>  </main> <!-- Bismillah (Task 30-CHROME, owner directive: fully redesign the
+         public footer, modern + enterprise) — same sections, same links,
+         same ids (mk-newsletter handler untouched); elevated: soft brand
+         wash, gradient-ticked column heads, pill newsletter field,
+         framed social buttons, legal row, masked wordmark. Tokens only. --> <footer class="mk-footer relative mt-24 overflow-hidden border-t border-[var(--border)] bg-[var(--surface-2)]"> <div class="absolute inset-x-0 top-0 h-px gradient-line"></div> <div class="mk-footer-wash pointer-events-none absolute inset-0" aria-hidden="true"></div> <div class="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8"> <!-- Top: brand + newsletter --> <div class="grid gap-12 py-14 lg:grid-cols-[1.4fr_1fr] lg:gap-20 lg:py-16"> <div class="max-w-md"> <a href="/" class="inline-flex items-center gap-2.5"> <span class="mk-foot-mark inline-flex"> <img src="/brand/store-mark-mono.svg" alt="Storelink by BirrCommerce logo" width="32" height="32" class="h-8 w-8"> </span> <span class="inline-flex flex-col items-start leading-none"> <span class="font-display text-lg font-bold tracking-tight"><span class="text-brand-gradient">Storelink</span></span> <span class="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--text-faint)]">by BirrCommerce</span> </span> </a> <p class="mk-foot-mission mt-5 text-[15px] leading-relaxed text-[var(--text-muted)]">
+The commerce platform with Shariah-compliant primitives, radical theme diversity, and a mobile-native merchant experience.
+</p> <!-- Bismillah (2026-09-21): admin-configured social handles only —
+                   nothing is hard-coded anymore; unconfigured icons never render. -->  </div> <!-- Newsletter — id mk-newsletter + the JS handler below are
+                 UNTOUCHED (owner directive); only presentation classes changed. --> <div class="lg:border-l lg:border-[var(--border)] lg:pl-12"> <p class="mk-foot-kicker">Newsletter</p> <p class="mk-foot-news-title font-display text-sm font-semibold uppercase tracking-wider text-[var(--text)]">The Dispatch</p> <p class="mt-2 text-sm text-[var(--text-muted)]">Product updates, commerce notes, and new theme drops. No spam, ever.</p> <form id="mk-newsletter" class="mt-5"> <div class="mk-news-wrap"> <input type="email" name="email" required placeholder="you@studio.com" class="input-clean mk-news-input flex-1"> <button type="submit" class="btn-brand mk-news-btn inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-3 text-sm font-semibold btn-press">
+Subscribe
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg> </button> </div> </form> <p class="mk-news-legal mt-3 text-xs text-[var(--text-faint)]">By subscribing, you agree to our Terms and Privacy Policy.</p> </div> </div> <!-- Middle: link columns — every original link preserved --> <div class="mk-foot-grid grid grid-cols-2 gap-x-8 gap-y-10 border-t border-[var(--border)] py-12 sm:grid-cols-4"> <div class="mk-foot-col"> <p class="mk-foot-head font-display text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">Product</p> <ul class="mt-4 space-y-3 text-sm"> <li><a href="/features" class="mk-foot-link">Features</a></li> <li><a href="/pricing" class="mk-foot-link">Pricing</a></li> <li><a href="/compare" class="mk-foot-link">Compare</a></li> <li><a href="/dashboard/theme" class="mk-foot-link">Themes</a></li> </ul> </div> <div class="mk-foot-col"> <p class="mk-foot-head font-display text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">Resources</p> <ul class="mt-4 space-y-3 text-sm"> <li><a href="/docs" class="mk-foot-link">Documentation</a></li> <li><a href="/blog" class="mk-foot-link">Journal</a></li> <li><a href="/faq" class="mk-foot-link">FAQ</a></li> <li><a href="/contact" class="mk-foot-link">Contact</a></li> </ul> </div> <div class="mk-foot-col"> <p class="mk-foot-head font-display text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">Company</p> <ul class="mt-4 space-y-3 text-sm"> <li><a href="/about" class="mk-foot-link">About</a></li> <li><a href="/legal/terms" class="mk-foot-link">Terms</a></li> <li><a href="/legal/privacy" class="mk-foot-link">Privacy</a></li> <li><a href="/legal/cookies" class="mk-foot-link">Cookies</a></li> <li><a href="/legal/shariah" class="mk-foot-link inline-flex items-center gap-1.5"> <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path></svg>
+Shariah Compliancy
+</a></li> </ul> </div> <div class="mk-foot-col"> <p class="mk-foot-head font-display text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">Get started</p> <ul class="mt-4 space-y-3 text-sm"> <li><a href="/signup" class="mk-foot-link">Create account</a></li> <li><a href="/login" class="mk-foot-link">Sign in</a></li> <li><a href="/dashboard" class="mk-foot-link">Dashboard</a></li> </ul> </div> </div> <!-- Bottom: copyright + legal row + huge masked wordmark --> <div class="border-t border-[var(--border)] py-10"> <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"> <p class="text-xs text-[var(--text-faint)]">
+&copy; 1448 AH - 2026 Storelink by BirrCommerce. Crafted with care. All rights reserved.
+</p> <div class="mk-foot-legal flex flex-wrap items-center gap-x-5 gap-y-2"> <a href="/legal/terms">Terms</a> <a href="/legal/privacy">Privacy</a> <a href="/legal/cookies">Cookies</a> <a href="/legal/shariah">Shariah Compliancy</a> </div> </div> <div aria-hidden="true" class="pointer-events-none mt-8 select-none overflow-hidden"> <p class="mk-foot-wordmark font-display text-[18vw] font-black leading-[0.8] tracking-tighter text-transparent lg:text-[180px]" style="-webkit-text-stroke: 1px var(--border-strong);">Storelink</p> </div> </div> </div> </footer> <div id="global-preloader" class="mk-preloader" role="status" aria-label="Loading"> <div class="mk-preloader-glow" aria-hidden="true"></div> <div class="mk-preloader-card"> <div class="mk-preloader-mark-wrap" aria-hidden="true"> <span class="mk-preloader-halo"></span> <img src="/brand/nova-mark.svg" alt="" width="52" height="52" class="mk-preloader-mark" loading="eager"> </div> <p class="mk-preloader-brand">Storelink<span>by BirrCommerce</span></p> <div class="mk-preloader-track" aria-hidden="true"> <div class="mk-preloader-bar"><i class="mk-preloader-shine"></i></div> </div> <p class="mk-preloader-note">Loading</p> </div> </div>  <!-- Unified toast host — Nova bottom-center stacked pills (styled in global.css) --> <div id="toast-container" aria-live="polite" role="status"></div> <!-- Modal container — Nova: token surfaces, bottom sheet on mobile --> <div id="modal-container" class="fixed inset-0 z-[110] hidden"> <div id="modal-backdrop" class="absolute inset-0 nv-modal-backdrop"></div> <div class="absolute inset-0 flex items-end md:items-center justify-center md:p-4"> <div id="modal-content" class="nv-modal-card relative w-full md:max-w-md p-6 pb-7 md:rounded-[26px] rounded-t-[30px]"> <div class="nv-sheet-grab md:hidden" aria-hidden="true"></div> <button id="modal-close" type="button" class="nv-modal-close" aria-label="Close"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg> </button> <h3 id="modal-title" class="text-lg font-bold" style="font-family: var(--font-display); color: var(--text);"></h3> <p id="modal-message" class="mt-2 text-sm leading-relaxed" style="color: var(--text-secondary);"></p> <div id="modal-actions" class="mt-6 flex gap-2 md:justify-end [&>button]{flex:1}" style="display:flex;gap:8px;"></div> </div> </div> </div>  <script>
+  // ============ NOVA UNIFIED TOAST SYSTEM ============
+  // One API for the whole platform: window.showToast(message, type, opts).
+  // Legacy aliases (uishopToast, AppUI.toast when loaded) delegate here, so
+  // the platform now has ONE toast design instead of three. All four
+  // variants styled; auto-dismiss with live progress bar; tap to dismiss.
+  (function () {
+    var ICONS = {
+      success: '<path d="M20 6 9 17l-5-5"/>',
+      error: '<path d="M18 6 6 18M6 6l12 12"/>',
+      warning: '<path d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>',
+      info: '<path d="M12 8h.01M12 11v5"/><circle cx="12" cy="12" r="9"/>'
+    };
+    window.showToast = function (message, type, opts) {
+      type = type || 'success';
+      opts = opts || {};
+      var host = document.getElementById('toast-container');
+      if (!host) return;
+      var toast = document.createElement('div');
+      toast.className = 'nv-toast ' + type;
+      toast.setAttribute('role', 'status');
+      var icon = ICONS[type] || ICONS.success;
+      var duration = opts.duration || 3600;
+      toast.innerHTML =
+        '<span class="nv-toast-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + icon + '</svg></span>' +
+        '<div class="flex-1 min-w-0">' + message + '</div>' +
+        '<span class="nv-toast-bar" aria-hidden="true"><i style="animation-duration:' + duration + 'ms"></i></span>';
+      var dismiss = function () {
+        if (toast.dataset.out === 'true') return;
+        toast.dataset.out = 'true';
+        toast.classList.add('out');
+        setTimeout(function () { toast.remove(); }, 200);
+      };
+      toast.addEventListener('click', dismiss);
+      host.appendChild(toast);
+      setTimeout(dismiss, duration);
+    };
+    // Legacy alias — every existing uishopToast(...) call now renders Nova.
+    window.uishopToast = window.showToast;
+  })();
+
+  // ============ NOVA MODAL SYSTEM ============
+  window.showModal = function (title, message, opts) {
+    opts = opts || {};
+    var container = document.getElementById('modal-container');
+    if (!container) return;
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-message').textContent = message;
+    var actions = document.getElementById('modal-actions');
+    actions.innerHTML = '';
+    if (opts.cancelText !== false) {
+      var cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.className = 'nv-modal-btn nv-modal-btn-ghost';
+      cancelBtn.textContent = opts.cancelText || 'Cancel';
+      cancelBtn.onclick = window.closeModal;
+      actions.appendChild(cancelBtn);
+    }
+    if (opts.confirmText) {
+      var confirmBtn = document.createElement('button');
+      confirmBtn.type = 'button';
+      var danger = opts.danger || (opts.confirmColor || '').toLowerCase().indexOf('ef4444') > -1 || (opts.confirmColor || '').toLowerCase().indexOf('dc2626') > -1;
+      confirmBtn.className = 'nv-modal-btn ' + (danger ? 'nv-modal-btn-danger' : 'nv-modal-btn-primary');
+      confirmBtn.textContent = opts.confirmText;
+      confirmBtn.onclick = function () {
+        if (opts.onConfirm) opts.onConfirm();
+        window.closeModal();
+      };
+      actions.appendChild(confirmBtn);
+    }
+    container.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  };
+  window.closeModal = function () {
+    var container = document.getElementById('modal-container');
+    if (!container) return;
+    container.classList.add('hidden');
+    document.body.style.overflow = '';
+  };
+  window.confirmAction = function (message, onConfirm, opts) {
+    opts = opts || {};
+    window.showModal(opts.title || 'Confirm', message, {
+      confirmText: opts.confirmText || 'Confirm',
+      cancelText: opts.cancelText || 'Cancel',
+      danger: opts.danger,
+      onConfirm: onConfirm,
+    });
+  };
+  window.alertMessage = function (message, opts) {
+    opts = opts || {};
+    window.showModal(opts.title || 'Notice', message, { cancelText: opts.closeText || 'OK' });
+  };
+  document.getElementById('modal-close')?.addEventListener('click', window.closeModal);
+  document.getElementById('modal-backdrop')?.addEventListener('click', window.closeModal);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') window.closeModal(); });
+
+  // ============ Submit feedback — AUTO-TOAST REMOVED (owner directive
+  // 2026-09-24 kept: no automatic noise toast on form submit). ============
+
+  // ============ Button Loader System (unchanged semantics, Nova visuals) ============
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-loader], a[data-loader], [role="button"][data-loader]');
+    if (!btn) return;
+    if (btn.disabled || btn.dataset.loading === 'true') return;
+    var orig = btn.innerHTML;
+    btn.dataset.loading = 'true';
+    btn.dataset.origHtml = orig;
+    var SPIN = '<svg class="animate-spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>';
+    setTimeout(function () {
+      btn.disabled = true;
+      btn.innerHTML = SPIN;
+    }, 0);
+    if (!btn.type || btn.type !== 'submit') {
+      setTimeout(function () {
+        if (btn.dataset.loading === 'true') {
+          btn.dataset.loading = 'false';
+          btn.disabled = false;
+          btn.innerHTML = orig;
+        }
+      }, 3000);
+    } else {
+      var phase2 = setTimeout(function () {
+        if (btn.dataset.loading === 'true' && btn.isConnected) {
+          btn.innerHTML = SPIN + '<span>Still saving…</span>';
+        }
+      }, 12000);
+      var giveUp = setTimeout(function () {
+        if (btn.dataset.loading === 'true' && btn.isConnected) {
+          btn.dataset.loading = 'false';
+          btn.disabled = false;
+          btn.innerHTML = orig;
+          if (window.uishopToast) window.uishopToast('Saving is taking unusually long. If nothing saved, check your connection and try again.', 'error');
+        }
+      }, 45000);
+      var done = function () { clearTimeout(phase2); clearTimeout(giveUp); };
+      window.addEventListener('pagehide', done, { once: true });
+      window.addEventListener('beforeunload', done, { once: true });
+    }
+  });
+
+  // ============ Hide global preloader (idempotent triple-trigger exit) ============
+  function hidePreloader() {
+    var pl = document.getElementById('global-preloader');
+    if (!pl || pl.dataset.done === 'true') return;
+    pl.dataset.done = 'true';
+    pl.classList.add('mk-preloader-done');
+    setTimeout(function () { if (pl.isConnected) pl.remove(); }, 420);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      requestAnimationFrame(hidePreloader);
+    });
+  } else {
+    requestAnimationFrame(hidePreloader);
+  }
+  window.addEventListener('load', function () { setTimeout(hidePreloader, 100); });
+  setTimeout(hidePreloader, 3000);
+</script> <script>
+      // Header scroll state — show clean white shadow on scroll
+      (function () {
+        var header = document.getElementById('mk-header');
+        if (!header) return;
+        var border = header.querySelector('[data-header-border]');
+        function onScroll() {
+          if (window.scrollY > 8) {
+            header.classList.add('glass-strong');
+            // Bismillah (Task 30-CHROME) — data-scrolled drives the compact
+            // 56px bar + deeper elevation (CSS below). Preserved behavior:
+            // glass, hairline gradient border, soft shadow.
+            header.setAttribute('data-scrolled', 'true');
+            header.style.boxShadow = 'var(--shadow-sm)';
+            if (border) border.style.opacity = '1';
+          } else {
+            header.classList.remove('glass-strong');
+            header.removeAttribute('data-scrolled');
+            header.style.boxShadow = '';
+            if (border) border.style.opacity = '0';
+          }
+        }
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+      })();
+
+      // Bismillah (Task 30-CHROME) — enterprise nav: mark the current page
+      // with aria-current="page" so the .mk-nav-link underline/pill state
+      // reflects where the visitor already is (keyboard + screen-reader
+      // friendly; purely additive, no link is added or removed).
+      (function () {
+        var path = window.location.pathname;
+        document.querySelectorAll('#mk-header [data-nav-link]').forEach(function (a) {
+          var href = a.getAttribute('href');
+          if (!href) return;
+          var target = href.split('#')[0];
+          var active = target === path || (target !== '/' && path.indexOf(target) === 0 && (path.charAt(target.length) === '/' || path.length === target.length));
+          if (active) a.setAttribute('aria-current', 'page');
+        });
+        var feat = document.querySelector('[data-mega-trigger][data-mega-panel-id="mk-features-panel"]');
+        if (feat && path.indexOf('/features') === 0) feat.setAttribute('aria-current', 'page');
+      })();
+
+      // Mobile menu
+      (function () {
+        var overlay = document.getElementById('mk-menu-overlay');
+        var trigger = document.getElementById('mk-menu-trigger');
+        var close = document.getElementById('mk-menu-close');
+        var bg = overlay?.querySelector('[data-menu-bg]');
+        var links = overlay?.querySelectorAll('[data-menu-link]');
+        if (!overlay || !trigger) return;
+
+        function open() {
+          overlay.setAttribute('data-state', 'open');
+          overlay.setAttribute('aria-hidden', 'false');
+          trigger.setAttribute('aria-expanded', 'true');
+          document.body.style.overflow = 'hidden';
+          requestAnimationFrame(function () {
+            links?.forEach(function (l) { l.style.opacity = '1'; l.style.transform = 'translateY(0)'; });
+          });
+        }
+        function closeMenu() {
+          links?.forEach(function (l) { l.style.opacity = '0'; l.style.transform = 'translateY(8px)'; });
+          overlay.setAttribute('data-state', 'closed');
+          overlay.setAttribute('aria-hidden', 'true');
+          trigger.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        }
+        trigger.addEventListener('click', open);
+        close?.addEventListener('click', closeMenu);
+        overlay.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', closeMenu);
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeMenu();
+        });
+        links?.forEach(function (l) { l.style.opacity = '0'; l.style.transform = 'translateY(8px)'; l.style.transition = 'opacity 360ms cubic-bezier(0.16,1,0.3,1), transform 360ms cubic-bezier(0.16,1,0.3,1)'; });
+      })();
+
+      // Bismillah (2026-09-24) — MEGA MENU interactions generalized: every
+      // [data-mega-root] (Features + Beta) toggles its own panel; only one
+      // panel is open at a time; outside-click, Escape and link-click close.
+      (function () {
+        var roots = Array.prototype.slice.call(document.querySelectorAll('[data-mega-root]'));
+        if (!roots.length) return;
+        function closeAll(exceptRoot) {
+          roots.forEach(function (r) {
+            if (r === exceptRoot) return;
+            var t = r.querySelector('[data-mega-trigger]');
+            var pn = r.querySelector('[data-mega-panel]');
+            var ch = r.querySelector('[data-mega-chevron]');
+            if (pn) pn.setAttribute('data-state', 'closed');
+            if (t) t.setAttribute('aria-expanded', 'false');
+            if (ch) ch.style.transform = '';
+          });
+        }
+        roots.forEach(function (root) {
+          var trigger = root.querySelector('[data-mega-trigger]');
+          var panel = root.querySelector('[data-mega-panel]');
+          var chevron = root.querySelector('[data-mega-chevron]');
+          if (!trigger || !panel) return;
+          function openMega() {
+            closeAll(root);
+            panel.setAttribute('data-state', 'open');
+            trigger.setAttribute('aria-expanded', 'true');
+            if (chevron) chevron.style.transform = 'rotate(180deg)';
+          }
+          function closeMega() {
+            panel.setAttribute('data-state', 'closed');
+            trigger.setAttribute('aria-expanded', 'false');
+            if (chevron) chevron.style.transform = '';
+          }
+          trigger.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (panel.getAttribute('data-state') === 'open') closeMega(); else openMega();
+          });
+          root._closeMega = closeMega;
+          panel.querySelectorAll('a').forEach(function (a) {
+            a.addEventListener('click', closeMega);
+          });
+        });
+        document.addEventListener('click', function (e) {
+          roots.forEach(function (r) { if (!r.contains(e.target) && r._closeMega) r._closeMega(); });
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') roots.forEach(function (r) { if (r._closeMega) r._closeMega(); });
+        });
+      })();
+
+      // Newsletter — real persistence (Bismillah fix 2026-09-16): previously
+      // this handler only showed a success toast and never sent the email
+      // anywhere. It now POSTs to the platform newsletter endpoint with
+      // loading/disabled states and honest error surfacing.
+      (function () {
+        var form = document.getElementById('mk-newsletter');
+        if (!form) return;
+        var btn = form.querySelector('button[type="submit"]');
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var input = form.querySelector('input[name="email"]');
+          if (!input || !input.value || !input.value.trim()) return;
+          var original = btn ? btn.innerHTML : '';
+          if (btn) { btn.disabled = true; btn.innerHTML = 'Subscribing…'; }
+          fetch('/api/newsletter', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: input.value.trim() }),
+          })
+            .then(function (res) { return res.json().catch(function () { return {}; }); })
+            .then(function (data) {
+              if (data && data.success) {
+                if (window.showToast) window.showToast(data.reactivated ? 'Welcome back — you are subscribed' : 'Thanks for subscribing — see you in the next Dispatch', 'success');
+                form.reset();
+              } else {
+                if (window.showToast) window.showToast((data && data.error) || 'Subscription failed — please try again', 'error');
+              }
+            })
+            .catch(function () {
+              if (window.showToast) window.showToast('Network error — please try again', 'error');
+            })
+            .finally(function () {
+              if (btn) { btn.disabled = false; btn.innerHTML = original; }
+            });
+        });
+      })();
+
+      // Bismillah (2026-11-15) — intelligent account rail: close the
+      // <details> dropdown when clicking outside it or pressing Escape, and
+      // close it after any menu item click so the next page opens clean.
+      (function () {
+        var root = document.querySelector('[data-mk-account]');
+        if (!root) return;
+        var details = root.querySelector('details');
+        if (!details) return;
+        document.addEventListener('click', function (e) {
+          if (details.open && !root.contains(e.target)) details.removeAttribute('open');
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && details.open) details.removeAttribute('open');
+        });
+        details.addEventListener('click', function (e) {
+          var t = e.target;
+          if (t && (t.closest('a') || t.closest('button'))) {
+            // Let the navigation/logout proceed; just tidy the menu state.
+            setTimeout(function () { try { details.removeAttribute('open'); } catch (err) {} }, 120);
+          }
+        });
+      })();
+
+      // Reveal on scroll
+      (function () {
+        var els = document.querySelectorAll('.reveal');
+        // Bismillah — FIX: CSS reveals via `.reveal.in-view`; the observer
+        // previously added `.is-visible`, which matched nothing, so every
+        // .reveal element (the entire homepage) stayed at opacity: 0.
+        if (!els.length) return;
+        if (!('IntersectionObserver' in window)) {
+          els.forEach(function (el) { el.classList.add('in-view'); });
+          return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+        els.forEach(function (el) { io.observe(el); });
+      })();
+    </script>  <!-- Bismillah — marketing multilingual --> <script src="/native-bridge.js?v=nova1" defer></script> <script src="/scripts/bs-i18n.js?v=20260916a" defer></script> <script src="/scripts/bs-selectors.js?v=20260916a" defer></script> <script src="/scripts/bs-combobox.js?v=20260916a" defer></script> <script src="/scripts/bs-imgopt.js?v=20260916a" defer></script> <!-- Bismillah (round-22-b) — silent background location detection --> <!-- Bismillah (Round 32 PWA) — service worker: offline shell + realtime
+         update flow. On a new SW the user gets a Nova toast with a Refresh
+         action instead of a silent stale app. --> <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').then(function (reg) {
+            reg.addEventListener('updatefound', function () {
+              var nw = reg.installing;
+              if (!nw) return;
+              nw.addEventListener('statechange', function () {
+                if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                  window.showToast && window.showToast('A new version is ready.', 'info', { duration: 8000 });
+                  window.__nvSwWaiting = reg.waiting;
+                  document.documentElement.setAttribute('data-sw-update', '1');
+                }
+              });
+            });
+          }).catch(function () {});
+          var reloaded = false;
+          navigator.serviceWorker.addEventListener('controllerchange', function () {
+            if (reloaded) return;
+            reloaded = true;
+            if (sessionStorage.getItem('nv-sw-refresh') !== '1') {
+              sessionStorage.setItem('nv-sw-refresh', '1');
+              location.reload();
+            }
+          });
+        });
+      }
+    </script> <script>
+  (function () {
+    try {
+      if (/(?:^|;\s*)bs_geo_check=/.test(document.cookie)) return;
+      var tz = '';
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      fetch('/api/geo/detect?tz=' + encodeURIComponent(tz), { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          // 30-day re-detection guard — written after a COMPLETED attempt
+          // (success or honest default), so transport failures retry on
+          // the next pageview instead of blackholing for a month.
+          document.cookie = 'bs_geo_check=1; path=/; max-age=2592000; samesite=lax';
+          if (!j) return;
+          try {
+            document.dispatchEvent(new CustomEvent('bs-geo-detected', { detail: j }));
+          } catch (e) { /* announcement is best-effort */ }
+        })
+        .catch(function () { /* silent — no UI, no prompt, no logging */ });
+    } catch (e) { /* silent */ }
+  })();
+</script> <script is:inline>(function(){
+  if (window.__bsObs) return; window.__bsObs = true;
+  function send(payload){
+    try {
+      var p = payload || {};
+      p.kind = p.kind || 'client';
+      p.path = location.pathname + location.search;
+      p.referrer = document.referrer || '';
+      p.userAgent = navigator.userAgent;
+      var body = JSON.stringify(p);
+      if (body.length > 16000) return;
+      if (navigator.sendBeacon) { navigator.sendBeacon('/api/obs/client', new Blob([body], { type: 'application/json' })); }
+      else { fetch('/api/obs/client', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).catch(function(){}); }
+    } catch (e) { /* silent */ }
+  }
+  window.addEventListener('error', function(ev){
+    if (!ev) return;
+    send({ kind: 'client', message: String(ev.message || 'script error'), stack: ev.error && ev.error.stack ? String(ev.error.stack).slice(0, 6000) : (ev.filename ? ev.filename + ':' + ev.lineno + ':' + ev.colno : ''), extra: { source: 'window.onerror' } });
+  }, true);
+  window.addEventListener('unhandledrejection', function(ev){
+    var r = ev && ev.reason;
+    send({ kind: 'unhandled-rejection', message: String((r && (r.message || r)) || 'unhandled rejection').slice(0, 500), stack: r && r.stack ? String(r.stack).slice(0, 6000) : '', extra: { source: 'unhandledrejection' } });
+  });
+  var origError = console.error;
+  console.error = function(){
+    try {
+      var args = Array.prototype.slice.call(arguments);
+      var first = args[0];
+      var msg = first instanceof Error ? (first.message || String(first)) : String(first);
+      send({ kind: 'console', message: ('console.error: ' + msg).slice(0, 500), stack: first instanceof Error && first.stack ? String(first.stack).slice(0, 6000) : '', extra: { source: 'console.error', args: args.length } });
+    } catch (e) { /* silent */ }
+    try { return origError.apply(console, arguments); } catch (e) { /* silent */ }
+  };
+})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72c4f84edee9c94',t:'MTc5ODc1MTg0Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72c4f84edee9c94',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>

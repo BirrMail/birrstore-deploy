@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Storelink — Nova mark, ink tile with ember storefront">
+  <!-- Bismillah (Round 32 Nova brand refresh): ink porcelain tile, ember
+       awning storefront with porcelain door arch, ember satellite dot. -->
+  <defs>
+    <linearGradient id="nvInk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#262626"/>
+      <stop offset="1" stop-color="#171717"/>
+    </linearGradient>
+    <linearGradient id="nvEmber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05B34D"/>
+      <stop offset="1" stop-color="#05B34D"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="11" fill="url(#nvInk)"/>
+  <g>
+    <path d="M14 17.5h20" stroke="url(#nvEmber)" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M14 17.5 L11.6 23.2 h24.8 L34 17.5" fill="none" stroke="url(#nvEmber)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M15.6 23.2 v11.6 h16.8 V23.2" fill="none" stroke="#FAFAFA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M21.4 34.8 v-6.4 q2.6 -2 5.2 0 v6.4" fill="none" stroke="#FAFAFA" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <circle cx="38" cy="11" r="2.6" fill="url(#nvEmber)"/>
+</svg>
