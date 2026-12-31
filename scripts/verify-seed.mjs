@@ -11,19 +11,22 @@
  */
 import crypto from 'node:crypto';
 
-const ENDPOINT = String(process.env.BIRRSTORE_COSLAYER_ENDPOINT ?? '').replace(/\/+$/, '');
-const BUCKET = String(process.env.BIRRSTORE_COSLAYER_BUCKET ?? '');
-const AK = String(process.env.BIRRSTORE_COSLAYER_ACCESS_KEY_ID ?? '');
-const SK = String(process.env.BIRRSTORE_COSLAYER_SECRET_ACCESS_KEY ?? '');
-const PREFIX = String(process.env.BIRRSTORE_COSLAYER_PREFIX ?? 'birrstore').toLowerCase();
-const REGION = String(process.env.BIRRSTORE_COSLAYER_REGION ?? 'auto');
+import { ENV_PREFIX } from '../src/store.mjs';
+
+const EP = String(process.env[`${ENV_PREFIX}_COSLAYER_ENDPOINT`] ?? process.env.BIRRSTORE_COSLAYER_ENDPOINT ?? '').replace(/\/+$/, '');
+const BUCKET = String(process.env[`${ENV_PREFIX}_COSLAYER_BUCKET`] ?? process.env.BIRRSTORE_COSLAYER_BUCKET ?? '');
+const AK = String(process.env[`${ENV_PREFIX}_COSLAYER_ACCESS_KEY_ID`] ?? process.env.BIRRSTORE_COSLAYER_ACCESS_KEY_ID ?? '');
+const SK = String(process.env[`${ENV_PREFIX}_COSLAYER_SECRET_ACCESS_KEY`] ?? process.env.BIRRSTORE_COSLAYER_SECRET_ACCESS_KEY ?? '');
+const PREFIX = String(process.env[`${ENV_PREFIX}_COSLAYER_PREFIX`] ?? process.env.BIRRSTORE_COSLAYER_PREFIX ?? 'birrstore').toLowerCase();
+const REGION = String(process.env[`${ENV_PREFIX}_COSLAYER_REGION`] ?? process.env.BIRRSTORE_COSLAYER_REGION ?? 'auto');
 
 const COLS = ['stores', 'products', 'collections', 'orders', 'order_items', 'customers', 'coupons', 'blog_posts', 'content_pages', 'newsletter_subscribers', 'app_settings'];
 
-if (!ENDPOINT || !BUCKET || !AK || !SK) {
+if (!EP || !BUCKET || !AK || !SK) {
   console.error('verify: coslayer env unconfigured');
   process.exit(1);
 }
+const ENDPOINT = EP;
 
 function hmac(key, data) { return crypto.createHmac('sha256', key).update(data).digest(); }
 function sha256hex(data) { return crypto.createHash('sha256').update(data).digest('hex'); }

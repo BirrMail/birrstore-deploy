@@ -18,16 +18,16 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const PORT = Number(process.env.PORT ?? process.env.BIRRSTORE_PORT ?? 8080) || 8080;
 const BIND = String(process.env.BIND ?? '0.0.0.0');
 const AUTH_SECRET = process.env.BIRRSTORE_AUTH_SECRET ?? process.env.BIRR_JWT_SECRET ?? '';
-const ADMIN_EMAIL = String(process.env.BIRRSTORE_ADMIN_EMAIL ?? 'owner@storelink.app').toLowerCase();
-const ADMIN_PASSWORD = process.env.BIRRSTORE_ADMIN_PASSWORD ?? '';
+export const ADMIN_EMAIL = String(process.env.BIRRSTORE_ADMIN_EMAIL ?? 'owner@storelink.app').toLowerCase();
+export const ADMIN_PASSWORD = process.env.BIRRSTORE_ADMIN_PASSWORD ?? '';
 
 const log = (m) => console.log(`[birrstore ${new Date().toISOString()}] ${m}`);
 const store = createStore(log);
 const api = createApi({
   store,
   authSecret: AUTH_SECRET || 'birrstore-dev-secret',
-  adminEmail,
-  adminPassword,
+  adminEmail: ADMIN_EMAIL,
+  adminPassword: ADMIN_PASSWORD,
   log,
 });
 
@@ -88,8 +88,8 @@ const server = http.createServer(async (req, res) => {
         send(res, 200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }, data);
         return;
       }
-      // dashboard assets live under public/dashboard/
-      if (await serveStatic(url.pathname.replace(/^\/dashboard/, '/dashboard'), res)) return;
+      // dashboard assets: /dashboard/assets/* maps onto public/assets/*
+      if (await serveStatic(url.pathname.replace(/^\/dashboard\//, '/'), res)) return;
       return;
     }
     if (await serveStatic(url.pathname, res)) return;

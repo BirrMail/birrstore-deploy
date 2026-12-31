@@ -25,12 +25,15 @@ const BAD_SCRIPT = /deploy[^/]*(cloudflare|cf[-_]?pages|cf[-_]?workers|wrangler)
 const BAD_REF = /wrangler (deploy|pages deploy)|cloudflare pages deploy|api\.cloudflare\.com/i;
 
 let failures = 0;
+const SELF = path.resolve(new URL(import.meta.url).pathname);
 
 function walk(dir, depth = 0) {
   if (depth > 8) return;
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (entry.name === '.git' || entry.name === 'node_modules') continue;
     const full = path.join(dir, entry.name);
+    // the guard itself mentions Cloudflare patterns — never self-report
+    if (full === SELF) continue;
     if (entry.isDirectory()) {
       if (entry.name === BAD_DIR) { console.error(`OFFENDER dir: ${full} (Cloudflare Pages functions)`); failures++; continue; }
       walk(full, depth + 1);

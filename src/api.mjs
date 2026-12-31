@@ -8,7 +8,7 @@
 import { mintSession, sessionFromRequest, sessionCookieHeaders, clearSessionCookieHeaders, verifyToken, SESSION_COOKIE } from './auth.mjs';
 import { COLLECTIONS } from './store.mjs';
 
-const jsonHeaders = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
+const jsonHeaders = ['Content-Type: application/json; charset=utf-8', 'Cache-Control: no-store'];
 const okJson = (body, extra = []) => ({ status: 200, headers: [...jsonHeaders, ...extra], body: JSON.stringify(body) });
 const errJson = (status, code, message) => ({ status, headers: jsonHeaders, body: JSON.stringify({ ok: false, error: code, message }) });
 

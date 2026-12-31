@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard — Storelink</title>
+<meta name="robots" content="noindex">
+<script>
+  // Bismillah (ST-1, 22 Rojab 1448 AH) — theme before paint (light default).
+  (function () { try { var t = localStorage.getItem('bs-theme'); if (!t) t = 'light'; document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
+</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/dashboard.css">
+</head>
+<body class="dash">
+<!-- Bismillah (ST-1, 22 Rojab 1448 AH) — BirrStore merchant dashboard. Light mode is
+     LIGHT-GREEN FIRST (never black buttons, never green/black gradients); the dark
+     theme keeps its own deep-green accents (see assets/dashboard.css). -->
+<div class="dash-shell">
+  <aside class="dash-side">
+    <div class="dash-brand"><span class="mark">S</span> Storelink</div>
+    <nav id="nav" aria-label="Dashboard sections">
+      <a class="nav-link is-active" href="#overview" data-col="">Overview</a>
+    </nav>
+    <div class="nav-spacer"></div>
+    <div class="nav-user">
+      <span id="user-email" class="mono">...</span>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button id="theme-toggle" type="button" class="btn btn-ghost btn-sm" aria-label="Toggle dark mode">Theme</button>
+        <button id="signout" type="button" class="btn btn-danger btn-sm">Sign out</button>
+      </div>
+    </div>
+  </aside>
+  <main class="dash-main">
+    <div class="dash-head">
+      <div>
+        <h1 id="page-title">Overview</h1>
+        <div class="sub" id="page-sub">Storefront data plane on direct COSLayer — bucket stats below.</div>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button id="refresh-btn" type="button" class="btn btn-ghost">Refresh</button>
+        <button id="new-btn" type="button" class="btn btn-light-green" hidden>New document</button>
+      </div>
+    </div>
+    <p class="seed-note" id="storage-note">Storage: checking...</p>
+    <div class="stat-grid" id="stat-grid"></div>
+    <div class="card" id="table-card" hidden>
+      <div class="card-head">
+        <h2 id="table-title">Documents</h2>
+        <span class="hint" id="table-hint"></span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data" id="data-table">
+          <thead id="table-head"></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="table-empty" hidden>No documents in this collection yet.</div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-back" id="modal-back">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h3 id="modal-title">New document</h3>
+    <div class="form-grid" id="form-grid"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="modal-cancel">Cancel</button>
+      <button type="button" class="btn btn-solid-green" id="modal-save">Save document</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* Bismillah (ST-1, 22 Rojab 1448 AH) — dashboard app. Vanilla, zero-dependency.
+   All data rides /api/stats and /api/data/{collection} on the SAME host as the
+   storefront (the frontend never ships to a separate API host). */
+(function () {
+  'use strict';
+
+  var COLLECTIONS = ['stores', 'products', 'collections', 'orders', 'order_items', 'customers', 'coupons', 'blog_posts', 'content_pages', 'newsletter_subscribers', 'app_settings'];
+  var LABELS = { stores: 'Stores', products: 'Products', collections: 'Collections', orders: 'Orders', order_items: 'Order items', customers: 'Customers', coupons: 'Coupons', blog_posts: 'Blog posts', content_pages: 'Content pages', newsletter_subscribers: 'Newsletter', app_settings: 'App settings' };
+  // keyField + light form fields per collection (kept small and honest).
+  var SCHEMA = {
+    stores: { key: 'slug', fields: [['name', 'text'], ['tagline', 'text'], ['status', 'select:active,draft'], ['currency', 'text'], ['theme', 'text']] },
+    products: { key: 'sku', fields: [['title', 'text'], ['price', 'number'], ['compareAt', 'number'], ['stock', 'number'], ['status', 'select:live,draft'], ['collection', 'text'], ['store', 'text'], ['description', 'textarea']] },
+    collections: { key: 'slug', fields: [['name', 'text'], ['store', 'text'], ['kind', 'select:manual,smart'], ['description', 'text']] },
+    orders: { key: 'number', fields: [['store', 'text'], ['customer', 'text'], ['items', 'number'], ['total', 'number'], ['status', 'select:pending,paid,fulfilled'], ['channel', 'select:web,whatsapp,instagram']] },
+    order_items: { key: 'id', fields: [['order', 'text'], ['product', 'text'], ['sku', 'text'], ['qty', 'number'], ['unitPrice', 'number']] },
+    customers: { key: 'email', fields: [['name', 'text'], ['phone', 'text'], ['city', 'text'], ['store', 'text']] },
+    coupons: { key: 'code', fields: [['store', 'text'], ['kind', 'select:percent,shipping'], ['value', 'number'], ['active', 'check']] },
+    blog_posts: { key: 'slug', fields: [['title', 'text'], ['excerpt', 'textarea'], ['status', 'select:published,draft'], ['author', 'text']] },
+    content_pages: { key: 'slug', fields: [['title', 'text'], ['body', 'textarea']] },
+    newsletter_subscribers: { key: 'email', fields: [['source', 'text']] },
+    app_settings: { key: 'key', fields: [['value', 'textarea']] }
+  };
+
+  var state = { col: '', docs: [], counts: {}, bucket: null, prefix: null, me: null };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s ?? '').replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+
+  async function api(path, opts) {
+    const res = await fetch(path, Object.assign({ credentials: 'same-origin', headers: { 'Content-Type': 'application/json' } }, opts || {}));
+    let body = null;
+    try { body = await res.json(); } catch (e) { /* empty body */ }
+    if (!res.ok) throw Object.assign(new Error((body && body.message) || ('HTTP ' + res.status)), { status: res.status, body: body });
+    return body;
+  }
+
+  function toast(msg, isErr) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.className = 'toast is-show' + (isErr ? ' err' : '');
+    clearTimeout(t._h);
+    t._h = setTimeout(function () { t.className = 'toast' + (isErr ? ' err' : ''); }, 2600);
+  }
+
+  // ── theme toggle (light default, dark unchanged) ──
+  $('theme-toggle').addEventListener('click', function () {
+    var cur = document.documentElement.getAttribute('data-theme') || 'light';
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('bs-theme', next); } catch (e) {}
+  });
+
+  // ── session ──
+  async function requireSession() {
+    try { state.me = await api('/api/auth/me'); }
+    catch (e) { location.href = '/login?next=%2Fdashboard'; return false; }
+    $('user-email').textContent = state.me.user.email + ' (' + state.me.user.role + ')';
+    return true;
+  }
+
+  $('signout').addEventListener('click', async function () {
+    try { await api('/api/auth/logout', { method: 'POST' }); } catch (e) { /* ignore */ }
+    location.href = '/login';
+  });
+
+  // ── stats ──
+  async function loadStats() {
+    const out = await api('/api/stats');
+    state.counts = out.counts || {};
+    state.bucket = out.bucket; state.prefix = out.prefix;
+    const b = out.bucket || '-', p = out.prefix || '-';
+    $('storage-note').textContent = 'Storage: direct COSLayer — bucket ' + b + ', key prefix ' + p + '. All 11 canonical collections are seeded; counts update live.';
+    renderStats();
+  }
+
+  function renderStats() {
+    const g = $('stat-grid');
+    const cols = ['stores', 'products', 'collections', 'orders', 'order_items', 'customers', 'coupons', 'blog_posts', 'content_pages', 'newsletter_subscribers', 'app_settings'];
+    g.innerHTML = cols.map(function (c) {
+      const v = state.counts[c];
+      return '<div class="stat-card' + (v > 0 ? '' : '') + '"><div class="k">' + esc(LABELS[c]) + '</div><div class="v">' + (v === null || v === undefined ? '-' : esc(v)) + '</div></div>';
+    }).join('');
+  }
+
+  // ── nav ──
+  function buildNav() {
+    const nav = $('nav');
+    nav.innerHTML = '<a class="nav-link' + (state.col === '' ? ' is-active' : '') + '" href="#overview" data-col="">Overview</a>' +
+      COLLECTIONS.map(function (c) {
+        return '<a class="nav-link' + (state.col === c ? ' is-active' : '') + '" href="#' + esc(c) + '" data-col="' + esc(c) + '">' + esc(LABELS[c]) + '</a>';
+      }).join('');
+    nav.addEventListener('click', function (ev) {
+      const a = ev.target.closest('a[data-col]');
+      if (!a) return;
+      ev.preventDefault();
+      selectCol(a.getAttribute('data-col'));
+    });
+  }
+
+  async function selectCol(col) {
+    state.col = col;
+    buildNav();
+    if (!col) {
+      $('page-title').textContent = 'Overview';
+      $('page-sub').textContent = 'Storefront data plane on direct COSLayer — bucket stats below.';
+      $('table-card').hidden = true;
+      $('new-btn').hidden = true;
+      renderStats();
+      return;
+    }
+    $('page-title').textContent = LABELS[col];
+    $('page-sub').textContent = 'Collection ' + col + ' — create, edit and delete documents; every write persists to the bucket.';
+    $('new-btn').hidden = false;
+    $('table-card').hidden = false;
+    await loadDocs();
+  }
+
+  // ── table ──
+  async function loadDocs() {
+    const col = state.col;
+    if (!col) return;
+    try {
+      const out = await api('/api/data/' + col + '?limit=200');
+      state.docs = out.data || [];
+      renderTable();
+    } catch (e) {
+      toast('Load failed: ' + e.message, true);
+    }
+  }
+
+  function keyOf(col, d) {
+    const kf = (SCHEMA[col] || {}).key || 'id';
+    return d[kf] ?? d.id;
+  }
+
+  function renderTable() {
+    const col = state.col;
+    const head = $('table-head'), body = $('table-body');
+    const extra = ['name', 'title', 'email', 'slug', 'number', 'code', 'sku'].filter(function (f) { return f !== (SCHEMA[col] || {}).key; });
+    const cols = [ (SCHEMA[col] || {}).key || 'id', extra[0] || 'name', 'status', 'updatedAt', '' ];
+    head.innerHTML = '<tr>' + cols.map(function (c) { return '<th>' + esc(c || '') + '</th>'; }).join('') + '</tr>';
+    const docs = state.docs;
+    $('table-empty').hidden = docs.length > 0;
+    body.innerHTML = docs.map(function (d) {
+      const k = keyOf(col, d);
+      const label = d[extra[0]] ?? d.name ?? d.title ?? '';
+      const status = d.status ?? '';
+      const pill = status ? '<span class="pill pill-' + esc(String(status).toLowerCase()) + '">' + esc(status) + '</span>' : '';
+      return '<tr data-id="' + esc(d.id) + '">' +
+        '<td class="mono">' + esc(k) + '</td>' +
+        '<td>' + esc(label) + '</td>' +
+        '<td>' + pill + '</td>' +
+        '<td class="mono">' + esc((d.updatedAt || '').replace('T', ' ').slice(0, 19)) + '</td>' +
+        '<td style="text-align:right;white-space:nowrap;">' +
+          '<button class="btn btn-light-green btn-sm" data-act="edit">Edit</button> ' +
+          '<button class="btn btn-danger btn-sm" data-act="del">Delete</button>' +
+        '</td></tr>';
+    }).join('');
+    $('table-hint').textContent = docs.length + ' document(s), newest first by key ' + ((SCHEMA[col] || {}).key || 'id');
+    $('table-title').textContent = LABELS[col];
+  }
+
+  $('data-table').addEventListener('click', function (ev) {
+    const b = ev.target.closest('button[data-act]');
+    if (!b) return;
+    const tr = b.closest('tr');
+    const id = tr.getAttribute('data-id');
+    const doc = state.docs.find(function (d) { return String(d.id) === String(id); });
+    if (!doc) return;
+    if (b.getAttribute('data-act') === 'edit') openModal(state.col, doc);
+    else delDoc(state.col, doc);
+  });
+
+  async function delDoc(col, doc) {
+    if (!confirm('Delete ' + keyOf(col, doc) + ' from ' + col + '? This persists to the bucket.')) return;
+    try { await api('/api/data/' + col + '/' + encodeURIComponent(doc.id), { method: 'DELETE' }); toast('Deleted ' + keyOf(col, doc)); loadDocs(); loadStats(); }
+    catch (e) { toast('Delete failed: ' + e.message, true); }
+  }
+
+  // ── modal (create/edit) ──
+  let modalCtx = null;
+  function openModal(col, doc) {
+    modalCtx = { col: col, doc: doc || null };
+    const sch = SCHEMA[col] || { key: 'id', fields: [] };
+    $('modal-title').textContent = (doc ? 'Edit ' : 'New document in ') + (doc ? keyOf(col, doc) : LABELS[col]);
+    const g = $('form-grid');
+    let html = '<div class="field"><label>' + esc(sch.key) + '</label><input id="f-key" data-f="key" value="' + esc(doc ? (doc[sch.key] ?? '') : '') + '"></div>';
+    for (const [name, type] of sch.fields) {
+      const v = doc ? (doc[name] ?? '') : '';
+      if (type === 'textarea') html += '<div class="field full"><label>' + esc(name) + '</label><textarea id="f-' + esc(name) + '" data-f="' + esc(name) + '" rows="3">' + esc(v) + '</textarea></div>';
+      else if (type === 'check') html += '<div class="field"><label>' + esc(name) + '</label><select id="f-' + esc(name) + '" data-f="' + esc(name) + '"><option value="true"' + (v === true ? ' selected' : '') + '>true</option><option value="false"' + (v === false ? ' selected' : '') + '>false</option></select></div>';
+      else if (type && type.indexOf('select:') === 0) {
+        const opts = type.slice(7).split(',');
+        html += '<div class="field"><label>' + esc(name) + '</label><select id="f-' + esc(name) + '" data-f="' + esc(name) + '">' + opts.map(function (o) { return '<option' + (String(v) === o ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select></div>';
+      } else html += '<div class="field"><label>' + esc(name) + '</label><input id="f-' + esc(name) + '" data-f="' + esc(name) + '" type="' + (type === 'number' ? 'number' : 'text') + '" value="' + esc(v) + '"></div>';
+    }
+    g.innerHTML = html;
+    $('modal-back').classList.add('is-open');
+    const first = g.querySelector('input,select,textarea');
+    if (first) first.focus();
+  }
+
+  function closeModal() { $('modal-back').classList.remove('is-open'); modalCtx = null; }
+  $('modal-cancel').addEventListener('click', closeModal);
+  $('modal-back').addEventListener('click', function (ev) { if (ev.target === $('modal-back')) closeModal(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeModal(); });
+
+  $('modal-save').addEventListener('click', async function () {
+    if (!modalCtx) return;
+    const col = modalCtx.col, sch = SCHEMA[col] || { key: 'id' };
+    const body = {};
+    const keyEl = document.querySelector('#form-grid [data-f="key"]');
+    const keyVal = String(keyEl && keyEl.value || '').trim();
+    if (keyVal) body[sch.key] = keyVal;
+    for (const el of document.querySelectorAll('#form-grid [data-f]')) {
+      const f = el.getAttribute('data-f');
+      if (f === 'key') continue;
+      let v = el.value;
+      if (el.tagName === 'SELECT' && (v === 'true' || v === 'false')) v = (v === 'true');
+      else if (el.type === 'number') { v = v === '' ? null : Number(v); }
+      if (v !== '' && v !== null) body[f] = v;
+    }
+    if (modalCtx.doc) body.id = modalCtx.doc.id;
+    const wasEdit = Boolean(modalCtx.doc);
+    try {
+      if (modalCtx.doc) await api('/api/data/' + col + '/' + encodeURIComponent(modalCtx.doc.id), { method: 'PATCH', body: JSON.stringify(body) });
+      else await api('/api/data/' + col, { method: 'POST', body: JSON.stringify(body) });
+      closeModal(); toast(wasEdit ? 'Saved' : 'Created');
+      loadDocs(); loadStats();
+    } catch (e) { toast('Save failed: ' + e.message, true); }
+  });
+
+  // ── top buttons ──
+  $('new-btn').addEventListener('click', function () { if (state.col) openModal(state.col, null); });
+  $('refresh-btn').addEventListener('click', async function () { try { await loadStats(); if (state.col) await loadDocs(); toast('Refreshed'); } catch (e) { toast('Refresh failed: ' + e.message, true); } });
+
+  // ── boot ──
+  (async function boot() {
+    if (!(await requireSession())) return;
+    buildNav();
+    try { await loadStats(); } catch (e) { $('storage-note').textContent = 'Storage: stats unavailable (' + e.message + ')'; }
+    const hash = (location.hash || '').replace('#', '');
+    if (hash && COLLECTIONS.indexOf(hash) >= 0) await selectCol(hash);
+  })();
+})();
+</script>
+</body>
+</html>
