@@ -78,13 +78,14 @@ let failures = 0;
 const rows = {};
 console.log(`verify: endpoint=${ENDPOINT} bucket=${BUCKET} prefix=${PREFIX}`);
 for (const col of COLS) {
-  const key = `${PREFIX}/tables/${col}.lbz`;
+  // path-style object address: ENDPOINT/BUCKET/KEY — key carries the cfg prefix
+  const key = `${BUCKET}/${PREFIX}/tables/${col}.lbz`;
   try {
     const res = await sigv4Get(key);
     if (res.status === 404) { rows[col] = 0; console.log(`${col}: MISSING TABLE (404)`); failures++; continue; }
     if (res.status !== 200) { rows[col] = -1; console.log(`${col}: HTTP ${res.status}`); failures++; continue; }
     const body = Buffer.from(await res.arrayBuffer());
-    const json = JSON.parse(lbzDecode(body).toString('utf8'));
+    const json = JSON.parse((await lbzDecode(body)).toString('utf8'));
     const docs = Object.values(json.docs ?? {}).filter((d) => !d?._deleted);
     rows[col] = docs.length;
     console.log(`${col}: ${docs.length} rows (${body.length} bytes LBZ)`);
