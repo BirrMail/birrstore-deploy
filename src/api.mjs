@@ -194,8 +194,12 @@ export function createApi({ store, authSecret, adminEmail, adminPassword, log = 
       if (!store) return errJson(503, 'STORAGE_UNCONFIGURED', 'COSLayer env is not configured.');
       const out = {};
       for (const col of COLLECTIONS) {
-        try { out[col] = (await store.count(col)).count; }
-        catch { try { const q = await store.query(col, { limit: 1, withCount: true }); out[col] = q.total ?? 0; } catch { out[col] = null; } }
+        try {
+          const c = await store.count(col);
+          // coslayer 1.7.2 count() returns a plain number; tolerate {count} shapes too.
+          out[col] = typeof c === 'number' ? c : Number(c?.count ?? 0);
+        }
+        catch { try { const q = await store.query(col, { limit: 1, withCount: true }); out[col] = q.total ?? (q.data?.length ?? 0); } catch { out[col] = null; } }
       }
       return okJson({ ok: true, counts: out, bucket: store.bucket, prefix: store.prefix });
     }
